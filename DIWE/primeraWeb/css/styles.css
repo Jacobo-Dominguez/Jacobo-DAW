@@ -1,0 +1,119 @@
+/* Estilos sencillos para la web de Pokémon */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    background-color: #f4f4f9;
+    min-height: 100vh;
+}
+
+/* Imagen de fondo semitransparente para ambas páginas */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('img/background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.25;
+    z-index: -1;
+}
+
+/* Barra de navegación horizontal */
+.navbar {
+    background-color: #2b3896;
+    display: flex;
+}
+
+.navbar a {
+    color: white;
+    padding: 14px 24px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.navbar a:hover {
+    background-color: #3b4cca;
+}
+
+.navbar a.active {
+    background-color: #ffcb05;
+    color: #333;
+}
+
+/* Contenedor principal */
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: rgba(255, 255, 255, 0.92);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+h1 {
+    color: #2b3896;
+    text-align: center;
+    margin-top: 0;
+}
+
+h2 {
+    color: #333;
+    border-bottom: 2px solid #ffcb05;
+    padding-bottom: 6px;
+    margin-top: 25px;
+}
+
+p {
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+/* Imagen de Pokémon */
+.pokemon-image {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.pokemon-image img {
+    max-width: 400px;
+    height: auto;
+}
+
+/* Tabla de la Pokédex */
+.tabla-pokedex {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #fff;
+}
+
+.tabla-pokedex th, 
+.tabla-pokedex td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.tabla-pokedex th {
+    background-color: #2b3896;
+    color: white;
+}
+
+.tabla-pokedex tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.tabla-pokedex img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
