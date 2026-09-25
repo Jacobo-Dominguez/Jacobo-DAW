@@ -6,8 +6,6 @@ function dump($var){
 
 
 function getCSVContentInArray(String $rutaCSV){
-  //TODO: Mejora esta función para poder elegir el campo que funciona del clave;
-
   $contenidoArchivo = file_get_contents($rutaCSV);
   $contenidoArchivo = trim($contenidoArchivo);
   $lineasCSV =explode("\n",$contenidoArchivo);
@@ -31,8 +29,8 @@ function getCSVContentInArray(String $rutaCSV){
   return $coches;
 }
 
-
-function getCSVContentInArray2(string $rutaCSV, string $campoClave = null) {
+//TODO: Mejora esta función para poder elegir el campo que funciona del clave;
+function getCSVContentInArray2(string $rutaCSV, ?string $campoClave = null) {
     // Leer contenido del archivo
     $contenidoArchivo = file_get_contents($rutaCSV);
     $contenidoArchivo = trim($contenidoArchivo);
@@ -44,13 +42,11 @@ function getCSVContentInArray2(string $rutaCSV, string $campoClave = null) {
     $encabezadoCadena = reset($lineasCSV);
     $encabezadoArray = explode(',', $encabezadoCadena);
     $encabezadoArrayNuevo = array_map('trim', $encabezadoArray);
-
-    
-
+  
     $coches = [];
 
     foreach ($lineasCSV as $clave => $linea) {
-        if ($clave != 0) { // Saltar encabezado
+        if ($clave != 0) {
             $camposLinea = explode(',', $linea);
             $camposLinea = array_map('trim', $camposLinea);
 
@@ -67,3 +63,38 @@ function getCSVContentInArray2(string $rutaCSV, string $campoClave = null) {
 
     return $coches;
 }
+
+
+function getCochesMarkupFromData($data){
+  $output = '';
+  $output .= '<ul>';
+
+  foreach($data as $clave => $valor){
+    $output .= '<li>';
+    $output .= $valor['marca'];
+    $output .= '</li>';
+  }
+
+  $output .= '</ul>';
+  return $output;
+}
+
+
+function obtenerCoches(){
+    $rutaCSV = __DIR__ . '/../data_source/coches.csv';
+    $coches = [];
+    if (($archivo = fopen($rutaCSV, 'r')) !== false) {
+        // Leer la primera línea del CSV
+        $cabeceras = fgetcsv($archivo);
+
+        // Leer los coches
+        while (($fila = fgetcsv($archivo)) !== false) {
+            if (count($fila) === count($cabeceras)) {
+                $coches[] = array_combine($cabeceras, $fila);
+            }
+        }
+        fclose($archivo);
+    }
+    return $coches;
+}
+

@@ -8,6 +8,25 @@ include(__DIR__.'/src/functions.php');
 
 $coches = getCSVContentInArray(__DIR__.'/data_source/coches.csv');
 $coches2 = getCSVContentInArray2(__DIR__.'/data_source/coches.csv', 'matricula');
-dump($coches2);
 
+$output = getCochesMarkupFromData($coches);
 ?>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <?php if($coches): ?>
+        <?php foreach($coches as $clave => $valor): ?>
+            <?php echo $valor['marca']; ?>
+        <?php endforeach ?>
+    <?php endif ?>
+
+    <?php echo $output; ?>
+</body>
+</html>
+
