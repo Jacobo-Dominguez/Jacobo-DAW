@@ -1,0 +1,6 @@
+.tablero{
+    height: 512px;
+    width: 512px;
+    margin: auto;
+    background-color: red;
+}
