@@ -1,24 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Tablero Zelda Tiles</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-    <!-- 1º hito: tablero con div (que hagan las tiles) de ancho y alto fijo 32x32 o 64x64, 
-    conseguir el HTML que me de todas esas tiles
-    2º hito: que cada tile tenga su Sprite o textura correspondiente, esto se hará con CSS
-    3º hito: generar estructura de datos que tendrá como variable $stage o $escenario, 
-    a partir de la estructura se genere el escenario 
-    y como hacer que HTML si cambia cambie el escenario??
-    HTML/CSS -> $stage -> script  -->
+
+    <h1>Juego Zelda - Tablero de Tiles</h1>
+
+    <!-- Estructura HTML que generaría el PHP -->
     <div class="tablero">
-        <h1>Zelda Tiles</h1>
+        <!-- Fila 1 -->
+        <div class="tile tile-muro"></div>
+        <div class="tile tile-muro"></div>
+        <div class="tile tile-muro"></div>
+        <div class="tile tile-muro"></div>
+        <div class="tile tile-muro"></div>
+        <div class="tile tile-muro"></div>
+
+        <!-- Fila 2 -->
+        <div class="tile tile-muro"></div>
+        <div class="tile tile-hierba"></div>
+        <div class="tile tile-hierba"></div>
+        <div class="tile tile-agua"></div>
+        <div class="tile tile-agua"></div>
+        <div class="tile tile-muro"></div>
+
+        <!-- Fila 3 -->
+        <div class="tile tile-muro"></div>
+        <div class="tile tile-hierba"></div>
+        <div class="tile tile-arbusto"></div>
+        <div class="tile tile-hierba"></div>
+        <div class="tile tile-agua"></div>
+        <div class="tile tile-muro"></div>
+
+        <!-- Fila 4 -->
+        <div class="tile tile-muro"></div>
+        <div class="tile tile-hierba"></div>
+        <div class="tile tile-hierba"></div>
+        <div class="tile tile-arbusto"></div>
+        <div class="tile tile-hierba"></div>
+        <div class="tile tile-muro"></div>
+
+        <!-- Fila 5 -->
+        <div class="tile tile-muro"></div>
+        <div class="tile tile-muro"></div>
+        <div class="tile tile-muro"></div>
+        <div class="tile tile-muro"></div>
+        <div class="tile tile-muro"></div>
+        <div class="tile tile-muro"></div>
     </div>
 
 </body>
-
 </html>
