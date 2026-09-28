@@ -8,7 +8,9 @@ function dump($var){
   echo '<pre>'.print_r($var,1).'</pre>';
 }
 
-if (($fd = fopen(.'/data_source/coches.csv','r')) !== false) {
+$coches = [];
+
+if (($fd = fopen('/data_source/coches.csv','r')) !== false) {
   if(($nombre_campos = fgetcsv($fd)) !== false){
     
     while(($nuevo_coche = fgetcsv($fd)) !== false){
@@ -19,7 +21,7 @@ if (($fd = fopen(.'/data_source/coches.csv','r')) !== false) {
   }
 }
 
-//TODO: Hacer aquí la selección de los coches de un determinado color
+// Hacer aquí la selección de los coches de un determinado color
 
 // 1. Definimos el color que queremos buscar
 $colorBuscado = 'Blanco';

@@ -8,6 +8,8 @@ function dump($var){
   echo '<pre>'.print_r($var,1).'</pre>';
 }
 
+$coches = [];
+
 // 1. Leemos el archivo entero como texto y lo dividimos por líneas
 $lineas = explode("\n", file_get_contents('coches.csv'));
 
@@ -24,7 +26,7 @@ if (!empty($lineas)) {
     }
 }
 
-//TODO: Hacer aquí la selección de los coches de un determinado color
+// Hacer aquí la selección de los coches de un determinado color
 
 // 1. Definimos el color que queremos buscar
 $colorBuscado = 'Blanco';
