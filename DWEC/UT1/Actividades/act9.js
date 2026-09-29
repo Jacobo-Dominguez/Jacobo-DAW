@@ -1,4 +1,4 @@
-"use strcit"
+"use strict"
 {
     /*
     9.Realizar una pequeña calculadora, donde el programa solicite dos números y una operación
