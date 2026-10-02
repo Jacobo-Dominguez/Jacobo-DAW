@@ -22,16 +22,18 @@ function getBoardFromCsv(String $rutaCSV)
     return $tablero;
 }
 
-function getBoardMarkup($board_data){
+function getBoardMarkup($board_data, $link_row, $link_col)
+{
     $output = '<div class="board-container">';
-    foreach($board_data as $fila){
-        foreach ($fila as $tile_value){
+
+    foreach ($board_data as $fila) {
+        foreach ($fila as $tile_value) {
             $output .= '<div class="tile '.$tile_value.'-tile"></div>';
         }
     }
-            
-    $output .= '</div>';
 
+    $output .= '<div class="link" style=" left: '.($link_col * 16).'px; top: '.($link_row * 16).'px;"></div>';
+    $output .= '</div>';
     return $output;
 }
 

@@ -3,6 +3,8 @@
 /** @var String $num_columns
  *  @var String $num_rows
  *  @var String $board_markup 
+ *  @var int $link_row
+ *  @var int $link_col
  */
 ?>
 <!DOCTYPE html>
@@ -28,7 +30,7 @@
             display: grid;
             grid-template-columns: repeat(<?php echo $num_columns; ?>, 16px);
             grid-template-rows: repeat(<?php echo $num_rows; ?>, 16px);
-
+            position: relative;
         }
 
         .controls-container {
@@ -242,16 +244,30 @@
         .door-green-tile {
             background-position: -18px -120px;
         }
+
+        .link {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+
+            background-image: url('./public/img/PngItem_252747.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
     </style>
 </head>
 
 <body>
     <main>
         <h1>Zelda 40th Anniversary</h1>
-        <?php echo $board_markup; ?>
-        <div class="controls-container">
+        <div class="board-container">
 
-        </div>
+        <?php echo $board_markup; ?>
+
+        <div
+            class="link"
+            style=" left: <?php echo $link_col * 16; ?>px; top: <?php echo $link_row * 16; ?>px;"></div>
+        </div> 
     </main>
 
 </body>

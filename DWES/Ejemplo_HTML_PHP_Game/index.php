@@ -11,7 +11,10 @@ $board = getBoardFromCSV(__DIR__.'/src/board_data/board1.csv');
 $num_rows = count($board);
 $num_columns = count($board[0]);
 
-$board_markup = getBoardMarkup($board);
+$link_row = isset($_GET['row']) ? (int) $_GET['row'] : 0;
+$link_col = isset($_GET['col']) ? (int) $_GET['col'] : 0;
+
+$board_markup = getBoardMarkup($board, $link_row, $link_col);
 
 include(__DIR__.'/templates/index.tpl.php');
 
