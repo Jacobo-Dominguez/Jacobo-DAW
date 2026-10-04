@@ -1,7 +1,7 @@
 <?php
 
-/** @var String $num_columns
- *  @var String $num_rows
+/** @var int $num_columns
+ *  @var int $num_rows
  *  @var String $board_markup 
  *  @var int $link_row
  *  @var int $link_col
@@ -25,8 +25,6 @@
 
         .board-container {
             background-color: red;
-            /*width: '<?php echo $num_columns * 16 ?>px';
-            height: '<?php echo $num_rows * 16 ?>px';*/
             display: grid;
             grid-template-columns: repeat(<?php echo $num_columns; ?>, 16px);
             grid-template-rows: repeat(<?php echo $num_rows; ?>, 16px);
@@ -34,10 +32,34 @@
         }
 
         .controls-container {
-            background-color: blue;
-            width: 215px;
-            height: 215px;
+            display: grid;
+            grid-template-columns: repeat(3, 40px);
+            grid-template-rows: repeat(3, 40px);
+            gap: 5px;
+            margin-top: 15px;
         }
+
+        .control-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #e0e0e0;
+            color: #333;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            border: 1px solid #999;
+            border-radius: 4px;
+        }
+
+        .control-btn:hover {
+            background-color: #ccc;
+        }
+
+        .btn-up { grid-column: 2; grid-row: 1; }
+        .btn-left { grid-column: 1; grid-row: 2; }
+        .btn-right { grid-column: 3; grid-row: 2; }
+        .btn-down { grid-column: 2; grid-row: 3; }
 
         .tile {
             background-color: yellow;
@@ -260,16 +282,16 @@
 <body>
     <main>
         <h1>Zelda 40th Anniversary</h1>
-        <div class="board-container">
 
         <?php echo $board_markup; ?>
 
-        <div
-            class="link"
-            style=" left: <?php echo $link_col * 16; ?>px; top: <?php echo $link_row * 16; ?>px;"></div>
-        </div> 
+        <div class="controls-container">
+            <a href="index.php?row=<?php echo max(0, $link_row - 1); ?>&col=<?php echo $link_col; ?>" class="control-btn btn-up">▲</a>
+            <a href="index.php?row=<?php echo $link_row; ?>&col=<?php echo max(0, $link_col - 1); ?>" class="control-btn btn-left">◀</a>
+            <a href="index.php?row=<?php echo $link_row; ?>&col=<?php echo min($num_columns - 1, $link_col + 1); ?>" class="control-btn btn-right">▶</a>
+            <a href="index.php?row=<?php echo min($num_rows - 1, $link_row + 1); ?>&col=<?php echo $link_col; ?>" class="control-btn btn-down">▼</a>
+        </div>
     </main>
-
 </body>
 
 </html>
