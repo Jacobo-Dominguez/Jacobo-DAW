@@ -15,9 +15,6 @@
     k. Buscar un valor introducido por el usuario e indicar si existe o no. 
     */
 
-    
-
-
     console.log("Actividad 27: En un vector de números, indicar varias estadísticas");
     
     let vector = [4, -7, 11, 8, -3, 15, 2, 9, -10, 6];
@@ -26,6 +23,9 @@
     // a. Número de elementos
     // ---------------------------------------------------------
     console.log("\na. Número de elementos:", vector.length);
+    // ---------------------------------------------------------
+    // b. Cantidad de numeros pare e impares
+    // ---------------------------------------------------------
     let pares = [];
     let impares = [];
     for (let numero of vector) {
@@ -35,9 +35,6 @@
             impares.push(numero);
         }
     }
-    // ---------------------------------------------------------
-    // b. Cantidad de numeros pare e impares
-    // ---------------------------------------------------------
     console.log("\nb. Cantidad de pares:", pares.length);
     console.log("   Números pares:", pares);
     console.log("   Cantidad de impares:", impares.length);
@@ -141,13 +138,9 @@
     let mayorAMenor = [...vector];
     let menorAMayor = [...vector];
     // Ordenar de menor a mayor
-    menorAMayor.sort(function (a, b) {
-        return a - b;
-    });
+    menorAMayor.sort((a,b) => a-b);
     // Ordenar de mayor a menor
-    mayorAMenor.sort(function (a, b) {
-        return b - a;
-    });
+    mayorAMenor.sort((a, b) => b-a);
     console.log("j. De menor a mayor:", menorAMayor);
     console.log("   De mayor a menor:", mayorAMenor);
     // ---------------------------------------------------------
