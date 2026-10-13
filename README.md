@@ -19,9 +19,9 @@ Cada carpeta incluye:
 
 | Asignatura | Descripción | Enlace |
 |-------------|--------------|--------|
-| 🔌 **Desarrollo web entorno servidor (DWES)** |
-| 🎨 **Desarrollo web entorno cliente (DWEC)** |
-| 🧠 **Desarrollo interfaces web (DIWE)** |
+| 🔌 **Desarrollo web entorno servidor (DWES)** | | https://github.com/Jacobo-Dominguez/Jacobo-DAW/tree/main/DWES |
+| 🎨 **Desarrollo web entorno cliente (DWEC)** | | https://github.com/Jacobo-Dominguez/Jacobo-DAW/tree/main/DWEC |
+| 🧠 **Desarrollo interfaces web (DIWE)** | | https://github.com/Jacobo-Dominguez/Jacobo-DAW/tree/main/DIWE |
 | 💡 **Despliegue aplicaciones web (DAWE)** |
 | 🗃️ **Optativa** |
 
