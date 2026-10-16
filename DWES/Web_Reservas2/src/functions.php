@@ -70,11 +70,7 @@ function validarReserva($post)
     preg_match_all('/./us', $nombre, $letras);
     $longitud = count($letras[0]);
 
-    if (
-        $longitud < 2 ||
-        $longitud > 60 ||
-        !preg_match("/^[\\p{L}][\\p{L} '\\x{2019}-]*$/u", $nombre)
-    ) {
+    if ($longitud < 2 || $longitud > 60 || !preg_match("/^[\\p{L}][\\p{L} '\\x{2019}-]*$/u", $nombre)) {
         $errores[] = 'El nombre debe tener entre 2 y 60 caracteres y contener letras válidas.';
     }
 
@@ -105,11 +101,7 @@ function validarReserva($post)
     $hoy = new DateTimeImmutable('today');
     $limite = $hoy->modify('+14 days');
 
-    if (
-        !$fechaValida ||
-        $fechaObjeto < $hoy ||
-        $fechaObjeto > $limite
-    ) {
+    if (!$fechaValida || $fechaObjeto < $hoy || $fechaObjeto > $limite) {
         $errores[] = 'La fecha debe estar entre hoy y los próximos 14 días.';
     }
 
@@ -193,17 +185,10 @@ function guardarReserva($fichero, $datos)
         return false;
     }
 
-    $separador = (
-        $contenido !== '' &&
-        substr($contenido, -1) !== "\n"
-    ) ? "\n" : '';
+    $separador = ($contenido !== '' && substr($contenido, -1) !== "\n") ? "\n" : '';
 
     // Convertimos la reserva a JSON y la añadimos al archivo.
-    $resultado = file_put_contents(
-        $fichero,
-        $separador . json_encode($reserva, JSON_UNESCAPED_UNICODE) . "\n",
-        FILE_APPEND | LOCK_EX
-    );
+    $resultado = file_put_contents( $fichero, $separador . json_encode($reserva, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
 
     // Si la escritura falla, no confirmamos la reserva.
     return $resultado === false ? false : $id;
@@ -225,24 +210,12 @@ function buscarReservaPorId($fichero, $id)
 function filtrarReservas($reservas, $pista, $fecha)
 {
     $reservas = array_filter($reservas, function ($reserva) use ($pista, $fecha) {
-        return (
-            !$pista ||
-            ($reserva['pista'] ?? '') === $pista
-        ) && (
-            !$fecha ||
-            ($reserva['fecha'] ?? '') === $fecha
-        );
+        return (!$pista || ($reserva['pista'] ?? '') === $pista) && (!$fecha ||($reserva['fecha'] ?? '') === $fecha);
     });
 
     // Ordenamos por fecha y después por hora.
     usort($reservas, function ($a, $b) {
-        return [
-            $a['fecha'] ?? '',
-            $a['hora'] ?? ''
-        ] <=> [
-            $b['fecha'] ?? '',
-            $b['hora'] ?? ''
-        ];
+        return [$a['fecha'] ?? '', $a['hora'] ?? ''] <=> [$b['fecha'] ?? '', $b['hora'] ?? ''];
     });
 
     return $reservas;
