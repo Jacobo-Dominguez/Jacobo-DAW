@@ -1,4 +1,4 @@
-"use strcit"
+"use strict"
 {
     /*
     34. Programa una función que valide que un texto sea un email válido, p.e. miFuncion 

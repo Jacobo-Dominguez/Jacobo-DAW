@@ -1,4 +1,4 @@
-"use strcit"
+"use strict"
 {
     /*
     33. Programa una función que valide que un texto sea un nombre válido, p.e. miFuncion (“Javier 

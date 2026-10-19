@@ -1,4 +1,4 @@
-"use strcit"
+"use strict"
 {
     /*
     32. Programa  una  función  que  dada  una  cadena  de  texto  cuente  el  número  de  vocales  y 

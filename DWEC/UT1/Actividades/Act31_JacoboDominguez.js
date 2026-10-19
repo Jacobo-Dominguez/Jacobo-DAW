@@ -1,4 +1,4 @@
-"use strcit"
+"use strict"
 {
     /*
     31.  Programa una función que dada una fecha válida determine cuantos años han pasado hasta 
