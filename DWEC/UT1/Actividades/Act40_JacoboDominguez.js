@@ -6,29 +6,29 @@
     */
 
     function calcularEdad(fechaNacimiento) {
-        // Parsear manualmente el formato dd/mm/yyyy
-        const partes = fechaNacimiento.split("/");
-        const dia = parseInt(partes[0], 10);
-        const mes = parseInt(partes[1], 10) - 1; // Los meses van de 0 a 11
-        const anio = parseInt(partes[2], 10);
+        // Separamos el día, el mes y el año usando la barra.
+        let partes = fechaNacimiento.split("/");
+        let dia = Number(partes[0]);
+        let mes = Number(partes[1]);
+        let anio = Number(partes[2]);
 
-        const fechaNac = new Date(anio, mes, dia);
+        // Creamos la fecha de nacimiento.
+        // El mes se resta en 1 porque JavaScript empieza enero en 0.
+        let nacimiento = new Date(anio, mes - 1, dia);
+        let fechaActual = new Date();
 
-        // Validar que la fecha sea correcta
-        if (isNaN(fechaNac.getTime())) {
-            return "Fecha inválida";
-        }
+        console.log("Fecha de nacimiento interpretada:", nacimiento);
+        console.log("Fecha actual:", fechaActual);
 
-        const fechaActual = new Date();
-        let edad = fechaActual.getFullYear() - fechaNac.getFullYear();
+        // Calculamos la diferencia entre los años.
+        let edad = fechaActual.getFullYear() - nacimiento.getFullYear();
 
-        // Ajustar si aún no ha llegado el mes/día del cumpleaños este año
-        const mesActual = fechaActual.getMonth();
-        const diaActual = fechaActual.getDate();
-        const mesNac = fechaNac.getMonth();
-        const diaNac = fechaNac.getDate();
-
-        if (mesActual < mesNac || (mesActual === mesNac && diaActual < diaNac)) {
+        // Si todavía no ha cumplido años este año, restamos uno.
+        if (
+            fechaActual.getMonth() < nacimiento.getMonth() ||
+            (fechaActual.getMonth() === nacimiento.getMonth() &&
+            fechaActual.getDate() < nacimiento.getDate())
+        ) {
             edad--;
         }
 
