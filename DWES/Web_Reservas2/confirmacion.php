@@ -24,7 +24,7 @@ include __DIR__ . '/src/functions.php';
 // ─────────────────────────────────────────────────────────────────
 
 // Leemos todas las reservas para mostrar la última (la recién creada)
-$reservas = getCSVData(__DIR__ . '/datos/reservas.csv');
+$reservas = getCSVData(__DIR__ . '/src/data/reservas.csv');
 
 // La confirmación muestra la última reserva guardada
 // (la que acabamos de añadir al final del CSV)

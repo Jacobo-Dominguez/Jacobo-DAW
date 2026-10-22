@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Si no hay errores, guardamos en el CSV y redirigimos
     if (empty($errores)) {
-        $guardado = guardarReservaCSV(__DIR__ . '/datos/reservas.csv', $datos);
+        $guardado = guardarReservaCSV(__DIR__ . '/src/data/reservas.csv', $datos);
 
         if ($guardado) {
             // Redirigimos a confirmación con POST-Redirect-GET

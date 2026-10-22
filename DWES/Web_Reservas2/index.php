@@ -24,7 +24,7 @@ include __DIR__ . '/src/functions.php';
 // ─────────────────────────────────────────────────────────────────
 
 // 1. Leemos todas las reservas del CSV
-$reservas = getCSVData(__DIR__ . '/datos/reservas.csv');
+$reservas = getCSVData(__DIR__ . '/src/data/reservas.csv');
 
 // 2. Obtenemos los filtros válidos de la query string (?pista=...&fecha=...)
 $filtros = getValidFiltersFromQueryString();
