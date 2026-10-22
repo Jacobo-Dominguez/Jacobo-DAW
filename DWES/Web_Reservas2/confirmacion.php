@@ -1,21 +1,34 @@
 <?php
 
-require_once __DIR__ . '/src/functions.php';
+// ─────────────────────────────────────────────────────────────────
+// Inicialización del entorno (solo en desarrollo)
+// ─────────────────────────────────────────────────────────────────
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
 
-$fichero = __DIR__ . '/datos/reservas.csv';
+// ─────────────────────────────────────────────────────────────────
+// Definición de constantes globales
+// ─────────────────────────────────────────────────────────────────
+define('PISTAS_VALIDAS',     ['Pádel 1', 'Pádel 2', 'Baloncesto', 'Tenis']);
+define('HORAS_VALIDAS',      ['16:00', '17:00', '18:00', '19:00', '20:00', '21:00']);
+define('MATERIALES_VALIDOS', ['raquetas', 'balón', 'petos']);
 
-// Recogemos el ID enviado por la URL.
-$id = $_GET['id'] ?? '';
+// ─────────────────────────────────────────────────────────────────
+// Includes
+// ─────────────────────────────────────────────────────────────────
+include __DIR__ . '/src/functions.php';
 
-// Buscamos la reserva.
-$reserva = is_string($id) && ctype_digit($id)
-    ? buscarReservaPorId($fichero, $id)
-    : null;
+// ─────────────────────────────────────────────────────────────────
+// Lógica del controlador
+// ─────────────────────────────────────────────────────────────────
 
-// Si no existe, respondemos con un error 404.
-if ($reserva === null) {
-    http_response_code(404);
-}
+// Leemos todas las reservas para mostrar la última (la recién creada)
+$reservas = getCSVData(__DIR__ . '/datos/reservas.csv');
 
-// Mostramos el resultado.
-require __DIR__ . '/templates/confirmacion.php';
+// La confirmación muestra la última reserva guardada
+// (la que acabamos de añadir al final del CSV)
+$ultimaReserva = !empty($reservas) ? end($reservas) : null;
+
+// Incluimos el template de confirmación
+include __DIR__ . '/src/templates/confirmacion.tpl.php';

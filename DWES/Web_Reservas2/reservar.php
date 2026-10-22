@@ -1,34 +1,61 @@
 <?php
 
-require_once __DIR__ . '/src/functions.php';
+// ─────────────────────────────────────────────────────────────────
+// Inicialización del entorno (solo en desarrollo)
+// ─────────────────────────────────────────────────────────────────
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
 
-$fichero = __DIR__ . '/datos/reservas.csv';
+// ─────────────────────────────────────────────────────────────────
+// Definición de constantes globales
+// ─────────────────────────────────────────────────────────────────
+define('PISTAS_VALIDAS',     ['Pádel 1', 'Pádel 2', 'Baloncesto', 'Tenis']);
+define('HORAS_VALIDAS',      ['16:00', '17:00', '18:00', '19:00', '20:00', '21:00']);
+define('MATERIALES_VALIDOS', ['raquetas', 'balón', 'petos']);
 
-// Valores iniciales para mostrar el formulario vacío.
+// ─────────────────────────────────────────────────────────────────
+// Includes
+// ─────────────────────────────────────────────────────────────────
+include __DIR__ . '/src/functions.php';
+
+// ─────────────────────────────────────────────────────────────────
+// Lógica del controlador
+// ─────────────────────────────────────────────────────────────────
+
+// Valores iniciales para mostrar el formulario vacío la primera vez
 $errores = [];
-$datos = ['nombre' => '', 'email' => '', 'pista' => '', 'fecha' => '',
-    'hora' => '', 'material' => [], 'normas' => false];
+$datos   = [
+    'nombre'   => '',
+    'email'    => '',
+    'pista'    => '',
+    'fecha'    => '',
+    'hora'     => '',
+    'material' => [],
+    'normas'   => false,
+];
 
-// Procesamos el formulario cuando se envía por POST.
+// Si el formulario se envía por POST, validamos y guardamos
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    // Validamos los datos recibidos.
+    // Validamos los datos del formulario
     $resultado = validarReserva($_POST);
-    $errores = $resultado['errores'];
-    $datos = $resultado['datos'];
+    $errores   = $resultado['errores'];
+    $datos     = $resultado['datos'];
 
-    // Solo guardamos si no hay errores.
+    // Si no hay errores, guardamos en el CSV y redirigimos
     if (empty($errores)) {
-        $id = guardarReserva($fichero, $datos);
+        $guardado = guardarReservaCSV(__DIR__ . '/datos/reservas.csv', $datos);
 
-        if ($id !== false) {
-            header('Location: confirmacion.php?id=' . $id, true, 303);
+        if ($guardado) {
+            // Redirigimos a confirmación con POST-Redirect-GET
+            header('Location: confirmacion.php', true, 303);
             exit;
         }
 
-        $errores[] = 'No se ha podido guardar la reserva. Comprueba los permisos de la carpeta datos.';
+        $errores[] = 'No se pudo guardar la reserva. Comprueba los permisos de la carpeta datos/.';
     }
 }
 
-// Mostramos el formulario.
-require __DIR__ . '/templates/formulario_reserva.php';
+// Mostramos el template del formulario
+include __DIR__ . '/src/templates/reservar.tpl.php';

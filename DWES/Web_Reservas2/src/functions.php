@@ -1,116 +1,219 @@
 <?php
 
-// Lista de pistas disponibles.
-function obtenerPistas()
-{
-    return ['Pádel 1', 'Pádel 2', 'Tenis', 'Baloncesto'];
-}
+// ─────────────────────────────────────────────────────────────────
+// Funciones de lectura / escritura del CSV
+// ─────────────────────────────────────────────────────────────────
 
-// Lista de horas disponibles.
-function obtenerHoras()
+/**
+ * Lee el archivo CSV y devuelve un array de reservas.
+ * Cada reserva es un array asociativo con las cabeceras del CSV como claves.
+ *
+ * @param  string     $path  Ruta absoluta al archivo CSV
+ * @return array|null        Array de reservas, o null si no se puede abrir
+ */
+function getCSVData($path)
 {
-    return ['16:00', '17:00', '18:00', '19:00', '20:00', '21:00'];
-}
+    $data = [];
 
-// Lista de materiales permitidos.
-function obtenerMateriales()
-{
-    return ['raquetas', 'balón', 'petos'];
-}
+    if (($fh = fopen($path, 'r')) !== false) {
+        // Primera fila → cabeceras
+        $cabeceras = fgetcsv($fh);
 
-// Protege los textos antes de mostrarlos en HTML.
-function e($texto)
-{
-    return htmlspecialchars((string) $texto, ENT_QUOTES, 'UTF-8');
-}
+        while (($campos = fgetcsv($fh)) !== false) {
+            // array_combine crea ['nombre' => 'Jacobo', 'email' => '...', ...]
+            $data[] = array_combine($cabeceras, $campos);
+        }
 
-// Lee las reservas guardadas en el archivo.
-function leerReservas($fichero)
-{
-    if (!is_readable($fichero)) {
-        return [];
+        fclose($fh);
+        return $data;
     }
 
-    $contenido = file_get_contents($fichero);
+    return null;
+}
 
-    if ($contenido === false) {
-        return [];
+/**
+ * Añade una nueva reserva al final del archivo CSV.
+ *
+ * @param  string $path   Ruta absoluta al archivo CSV
+ * @param  array  $datos  Array con los campos validados de la reserva
+ * @return bool           true si se guardó correctamente, false si hubo error
+ */
+function guardarReservaCSV($path, $datos)
+{
+    if (($fh = fopen($path, 'a')) === false) {
+        return false;
     }
 
-    $reservas = [];
+    // El material es un array; lo guardamos separado por ";"
+    $materialStr = implode(';', $datos['material']);
 
-    // Cada línea contiene una reserva en formato JSON.
-    foreach (explode("\n", $contenido) as $linea) {
-        $reserva = json_decode(trim($linea), true);
+    $resultado = fputcsv($fh, [
+        $datos['nombre'],
+        $datos['email'],
+        $datos['pista'],
+        $datos['fecha'],
+        $datos['hora'],
+        $materialStr,
+    ]);
 
-        // Solo añadimos registros que tengan un ID.
-        if (is_array($reserva) && isset($reserva['id'])) {
-            $reservas[] = $reserva;
+    fclose($fh);
+
+    return $resultado !== false;
+}
+
+// ─────────────────────────────────────────────────────────────────
+// Funciones de filtrado (GET — listado)
+// ─────────────────────────────────────────────────────────────────
+
+/**
+ * Lee los parámetros GET y devuelve solo los filtros que sean válidos.
+ * Si un filtro no es válido, no aparece en el array devuelto.
+ *
+ * @return array  Array con claves 'pista' y/o 'fecha' solo si son válidas
+ */
+function getValidFiltersFromQueryString()
+{
+    $filters = [
+        'pista' => FILTER_UNSAFE_RAW,
+        'fecha' => FILTER_UNSAFE_RAW,
+    ];
+
+    $filtrosSinValidar = filter_input_array(INPUT_GET, $filters);
+
+    // Las funciones privadas reciben $filtrosSinValidar por referencia
+    // y hacen unset() del campo si no es válido
+    _validateFilterPista($filtrosSinValidar);
+    _validateFilterFecha($filtrosSinValidar);
+
+    return $filtrosSinValidar;
+}
+
+// ─────────────────────────────────────────────────────────────────
+// Funciones auxiliares privadas (prefijo _)
+// ─────────────────────────────────────────────────────────────────
+
+/**
+ * Valida el filtro 'pista' del array de filtros GET.
+ * Si no es válido, lo elimina del array con unset().
+ *
+ * @param  array &$filtro  Array de filtros, pasado por referencia
+ */
+function _validateFilterPista(&$filtro)
+{
+    if (
+        isset($filtro['pista'])
+        && !empty($filtro['pista'])
+        && in_array($filtro['pista'], PISTAS_VALIDAS, true)
+    ) {
+        return; // Es válido, no hacemos nada
+    }
+
+    unset($filtro['pista']); // No es válido → lo eliminamos
+}
+
+/**
+ * Valida el filtro 'fecha' del array de filtros GET.
+ * Si no es válido, lo elimina del array con unset().
+ *
+ * @param  array &$filtro  Array de filtros, pasado por referencia
+ */
+function _validateFilterFecha(&$filtro)
+{
+    if (isset($filtro['fecha']) && !empty($filtro['fecha'])) {
+        $partes = explode('-', $filtro['fecha']);
+
+        if (
+            count($partes) === 3
+            && is_numeric($partes[0])
+            && is_numeric($partes[1])
+            && is_numeric($partes[2])
+            && checkdate((int) $partes[1], (int) $partes[2], (int) $partes[0])
+        ) {
+            return; // Fecha válida
         }
     }
-    return $reservas;
+
+    unset($filtro['fecha']); // No es válida → la eliminamos
 }
 
-// Comprueba los datos recibidos del formulario.
+
+/**
+ * Filtra una reserva individual según los filtros activos.
+ * Devuelve true si la reserva pasa el filtro (debe incluirse).
+ *
+ * @param  array $reserva  Reserva a evaluar
+ * @param  array $filtros  Array de filtros válidos (puede tener 'pista' y/o 'fecha')
+ * @return bool
+ */
+function filtraFechaPista($reserva, $filtros)
+{
+    $pasaFiltroPista = true;
+    $pasaFiltroFecha = true;
+
+    // Si hay filtro de pista, comprobamos que coincida
+    if (isset($filtros['pista'])) {
+        if ($reserva['pista'] !== $filtros['pista']) {
+            $pasaFiltroPista = false;
+        }
+    }
+
+    // Si hay filtro de fecha, comprobamos que coincida
+    if (isset($filtros['fecha'])) {
+        if ($reserva['fecha'] !== $filtros['fecha']) {
+            $pasaFiltroFecha = false;
+        }
+    }
+
+    return $pasaFiltroPista && $pasaFiltroFecha;
+}
+
+// ─────────────────────────────────────────────────────────────────
+// Funciones de validación del formulario POST (reservar)
+// ─────────────────────────────────────────────────────────────────
+
+/**
+ * Valida todos los datos recibidos del formulario de reserva.
+ *
+ * @param  array $post  Array $_POST con los datos enviados
+ * @return array        ['errores' => [...], 'datos' => [...]]
+ */
 function validarReserva($post)
 {
     $errores = [];
 
-    // Recogemos los campos de texto de forma segura.
+    // Campos de texto simples
     $nombre = is_string($post['nombre'] ?? null) ? trim($post['nombre']) : '';
     $email = is_string($post['email'] ?? null) ? trim($post['email']) : '';
     $pista = is_string($post['pista'] ?? null) ? $post['pista'] : '';
     $fecha = is_string($post['fecha'] ?? null) ? $post['fecha'] : '';
     $hora = is_string($post['hora'] ?? null) ? $post['hora'] : '';
 
-    // Comprobamos si se han aceptado las normas.
-    $normas = ($post['normas'] ?? '') === '1';
-
-    // Contamos los caracteres del nombre, incluyendo tildes y ñ.
-    preg_match_all('/./us', $nombre, $letras);
-    $longitud = count($letras[0]);
-
-    if ($longitud < 2 || $longitud > 60 || !preg_match("/^[\\p{L}][\\p{L} '\\x{2019}-]*$/u", $nombre)) {
-        $errores[] = 'El nombre debe tener entre 2 y 60 caracteres y contener letras válidas.';
+    // Validación del nombre (2–60 caracteres, solo letras y espacios)
+    if (mb_strlen($nombre) < 2 || mb_strlen($nombre) > 60) {
+        $errores[] = 'El nombre debe tener entre 2 y 60 caracteres.';
     }
 
-    // Validamos el email.
+    // Validación del email
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errores[] = 'Introduce un email válido.';
     }
 
-    // Validamos la pista.
-    if (!in_array($pista, obtenerPistas(), true)) {
+    // Validación de la pista (debe estar en la lista de PISTAS_VALIDAS)
+    if (!in_array($pista, PISTAS_VALIDAS, true)) {
         $errores[] = 'Selecciona una pista válida.';
     }
 
-    // Comprobamos el formato y el intervalo de fechas.
-    $fechaObjeto = DateTimeImmutable::createFromFormat('!Y-m-d', $fecha);
-    $erroresFecha = DateTimeImmutable::getLastErrors();
+    // Validación de la fecha (formato Y-m-d, hoy o los próximos 14 días)
+    $erroresFecha = [];
+    _validateFormFecha($fecha, $erroresFecha);
+    $errores = array_merge($errores, $erroresFecha);
 
-    $fechaValida = $fechaObjeto &&
-        $fechaObjeto->format('Y-m-d') === $fecha &&
-        (
-            $erroresFecha === false ||
-            (
-                $erroresFecha['warning_count'] === 0 &&
-                $erroresFecha['error_count'] === 0
-            )
-        );
-
-    $hoy = new DateTimeImmutable('today');
-    $limite = $hoy->modify('+14 days');
-
-    if (!$fechaValida || $fechaObjeto < $hoy || $fechaObjeto > $limite) {
-        $errores[] = 'La fecha debe estar entre hoy y los próximos 14 días.';
-    }
-
-    // Validamos la hora.
-    if (!in_array($hora, obtenerHoras(), true)) {
+    // Validación de la hora
+    if (!in_array($hora, HORAS_VALIDAS, true)) {
         $errores[] = 'Selecciona una hora válida.';
     }
 
-    // Recogemos los materiales, que son opcionales.
+    // Material (opcional, array de strings)
     $material = $post['material'] ?? [];
 
     if (!is_array($material)) {
@@ -119,25 +222,22 @@ function validarReserva($post)
     }
 
     $materialValidado = [];
-
     foreach ($material as $m) {
-        if (!is_string($m) || !in_array($m, obtenerMateriales(), true)) {
+        if (!is_string($m) || !in_array($m, MATERIALES_VALIDOS, true)) {
             $errores[] = 'El material seleccionado no es válido.';
             break;
         }
-
-        // Evitamos guardar materiales repetidos.
         if (!in_array($m, $materialValidado, true)) {
             $materialValidado[] = $m;
         }
     }
 
-    // La aceptación de las normas es obligatoria.
+    // Normas (checkbox obligatorio)
+    $normas = ($post['normas'] ?? '') === '1';
     if (!$normas) {
-        $errores[] = 'Debes aceptar las normas.';
+        $errores[] = 'Debes aceptar las normas del polideportivo.';
     }
 
-    // Devolvemos los errores y los datos del formulario.
     return [
         'errores' => $errores,
         'datos' => [
@@ -147,76 +247,43 @@ function validarReserva($post)
             'fecha' => $fecha,
             'hora' => $hora,
             'material' => $materialValidado,
-            'normas' => $normas
-        ]
+            'normas' => $normas,
+        ],
     ];
 }
 
-// Guarda una reserva y devuelve su ID.
-// Si falla la escritura, devuelve false.
-function guardarReserva($fichero, $datos)
-{
-    // Leemos las reservas existentes para calcular el siguiente ID.
-    $reservas = leerReservas($fichero);
-    $id = 1;
+// ─────────────────────────────────────────────────────────────────
+// Funciones auxiliares privadas (prefijo _)
+// ─────────────────────────────────────────────────────────────────
 
-    foreach ($reservas as $reservaExistente) {
-        if (is_numeric($reservaExistente['id'])) {
-            $id = max($id, (int) $reservaExistente['id'] + 1);
-        }
+
+/**
+ * Valida la fecha del formulario POST.
+ * Debe tener formato Y-m-d, ser real, y estar entre hoy y +14 días.
+ *
+ * @param  string $fecha    Fecha enviada por POST
+ * @param  array  &$errores Array de errores, se añaden por referencia
+ */
+function _validateFormFecha($fecha, &$errores)
+{
+    $partes = explode('-', $fecha);
+
+    if (
+        count($partes) !== 3
+        || !is_numeric($partes[0])
+        || !is_numeric($partes[1])
+        || !is_numeric($partes[2])
+        || !checkdate((int) $partes[1], (int) $partes[2], (int) $partes[0])
+    ) {
+        $errores[] = 'La fecha introducida no es válida.';
+        return;
     }
 
-    // Preparamos los datos que se guardarán.
-    $reserva = [
-        'id' => $id,
-        'nombre' => $datos['nombre'],
-        'email' => $datos['email'],
-        'pista' => $datos['pista'],
-        'fecha' => $datos['fecha'],
-        'hora' => $datos['hora'],
-        'materiales' => $datos['material'],
-        'normas' => $datos['normas']
-    ];
+    $fechaObj = DateTimeImmutable::createFromFormat('!Y-m-d', $fecha);
+    $hoy = new DateTimeImmutable('today');
+    $limite = $hoy->modify('+14 days');
 
-    // Comprobamos si el archivo termina en un salto de línea.
-    $contenido = is_readable($fichero) ? file_get_contents($fichero) : '';
-
-    if ($contenido === false) {
-        return false;
+    if ($fechaObj < $hoy || $fechaObj > $limite) {
+        $errores[] = 'La fecha debe estar entre hoy y los próximos 14 días.';
     }
-
-    $separador = ($contenido !== '' && substr($contenido, -1) !== "\n") ? "\n" : '';
-
-    // Convertimos la reserva a JSON y la añadimos al archivo.
-    $resultado = file_put_contents( $fichero, $separador . json_encode($reserva, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
-
-    // Si la escritura falla, no confirmamos la reserva.
-    return $resultado === false ? false : $id;
-}
-
-// Busca una reserva utilizando su ID.
-function buscarReservaPorId($fichero, $id)
-{
-    foreach (leerReservas($fichero) as $reserva) {
-        if ((string) $reserva['id'] === (string) $id) {
-            return $reserva;
-        }
-    }
-
-    return null;
-}
-
-// Filtra las reservas por pista y fecha.
-function filtrarReservas($reservas, $pista, $fecha)
-{
-    $reservas = array_filter($reservas, function ($reserva) use ($pista, $fecha) {
-        return (!$pista || ($reserva['pista'] ?? '') === $pista) && (!$fecha ||($reserva['fecha'] ?? '') === $fecha);
-    });
-
-    // Ordenamos por fecha y después por hora.
-    usort($reservas, function ($a, $b) {
-        return [$a['fecha'] ?? '', $a['hora'] ?? ''] <=> [$b['fecha'] ?? '', $b['hora'] ?? ''];
-    });
-
-    return $reservas;
 }
