@@ -4,7 +4,6 @@
     3. Dado un hora en horas, minutos, segundos, indicar la hora que sera pasado 1 segundo
     */
 
-    console.log("========================================");
     console.log("Actividad 3: Dada una hora en horas, minutos y segundos, indicar qué hora será pasado un segundo.");
 
     let horas = 0;

@@ -3,7 +3,6 @@
     /* 4. Utilizando un bucle, mostrar la suma, el producto y la media de los números introducidos
     hasta introducir un número negativo y entonces mostrar el resultado */
 
-    console.log("========================================");
     console.log("Actividad 4: Mostrar la suma, el producto y la media de los números introducidos hasta un número negativo");
 
     let numero;

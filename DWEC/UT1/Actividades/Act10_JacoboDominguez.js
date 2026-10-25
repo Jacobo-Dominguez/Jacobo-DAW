@@ -20,7 +20,6 @@
         return true;
     }
 
-    console.log("========================================");
     console.log("Actividad 10: Programa una función que determine si un número es primo o no");
     console.log(esPrimo(7));
     console.log(esPrimo(10));

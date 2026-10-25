@@ -3,7 +3,6 @@
 
     // 8. Mostrar la tabla de multiplicar de un número introducido por pantalla
 
-    console.log("========================================");
     console.log("Actividad 8: Mostrar la tabla de multiplicar de un número introducido por pantalla");
 
     let numero = parseInt(prompt("Introduce un numero: "));

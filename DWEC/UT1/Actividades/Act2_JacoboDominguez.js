@@ -5,7 +5,6 @@
     ceros, que los vuelva a pedir. 
     */
 
-    console.log("========================================");
     console.log("Actividad 2: Si los números no son un número o son menores o iguales a cero, que los vuelva a pedir");
 
     let num1, num2;
