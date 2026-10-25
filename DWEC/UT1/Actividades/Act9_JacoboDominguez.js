@@ -6,6 +6,9 @@
     son correctos. Si no lo son, solicitarlos de nuevo, si lo son, mostrar el resultado.
     */
 
+    console.log("========================================");
+    console.log("Actividad 9: Calculadora con validación de datos (+, -, *, /)");
+
     let numero1;
     let numero2;
     let operacion;
@@ -38,4 +41,5 @@
 
     console.log(`El resultado de ${numero1} ${operacion} ${numero2} es ${resultado}`);
 
+    console.log("========================================");
 }

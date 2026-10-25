@@ -5,6 +5,9 @@
     ceros, que los vuelva a pedir. 
     */
 
+    console.log("========================================");
+    console.log("Actividad 2: Si los números no son un número o son menores o iguales a cero, que los vuelva a pedir");
+
     let num1, num2;
 
     // Bucle para pedir el primer número válido
@@ -26,7 +29,9 @@
         console.log(`El primer número (${num1}) es igual que el segundo número (${num2}).`);
     }
 
+    console.log("========================================");
 }
+
 
 
 
