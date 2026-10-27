@@ -1,0 +1,86 @@
+/* * {
+    margin: 0;
+} */
+
+body {
+    background: aquamarine;
+}
+
+a {
+    color: red;
+    display: inline-block;
+}
+
+p {
+    background: blue;
+    color: white;
+    width: 600px;
+    margin: auto;
+}
+
+
+/* POSICIONAMIENTO DE ELEMENTOS STATIC, RELATIVE, ABSOLUTE Y FIXED*/
+
+.box {
+    width: 300px;
+    height: 300px;
+    background: lightblue;
+    margin: auto;
+}
+
+.item {
+    width: 60px;
+    height: 60px;
+    border: 2px solid blue;
+}
+
+.static {
+    background: green;
+}
+
+/* Se mueve el div a otra posicion*/
+.relative {
+    background: red;
+    position: relative;
+    top: 110px;
+    left: 80px;
+}
+
+/* .relative {
+    background: red;   // Forma base todos debajo uno del otro
+} */
+
+.absolute {
+    background: purple;
+}
+
+.fixed {
+    background: yellow;
+}
+
+/*Hijos y padres*/
+
+p:first-child {
+    text-decoration: underline;
+}
+
+p:first-of-type {
+    background: lightblue;
+}
+
+p:nth-child {
+    padding: 56px;
+}
+
+p::after {
+    content: "!!!";
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background: red;
+}
+
+p::before {
+    content: "¡¡¡¡";
+    background: pink;
+}
