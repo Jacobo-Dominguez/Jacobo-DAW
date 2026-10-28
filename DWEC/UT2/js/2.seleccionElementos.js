@@ -35,5 +35,37 @@
 
     console.log("-----------------");
 
-    let elementoCicloMotor = document.getElementById("idCiclomotor");
+    let elementoCicloMotor = document.getElementById("idCiclomotores");
+    console.log(elementoCicloMotor);
+    console.log(elementoCicloMotor.textContent);
+
+    console.log("-----------------");
+
+    let elemento = document.querySelector("#idCoches");  // id (#) o class (.)
+    console.log(elemento);
+
+    console.log("-----------------");
+
+    elemento = document.querySelector(".cListaVehiculos"); // id (#) o class (.)
+    console.log(elemento);
+
+    console.log("-----------------");
+
+    elemento = document.querySelector("ul"); // id (#) o class (.)
+    console.log(elemento);
+    elemento = document.querySelector("p"); // id (#) o class (.)
+    console.log(elemento);
+    console.log(elemento.textContent);
+
+    console.log("-----------------");
+
+    elemento = document.querySelector('[name="nLista"]'); // id (#) o class (.)
+    console.log(elemento);
+
+    let elementos = document.querySelectorAll('[name="nLista"]');
+    console.log(elementos);
+    elementos.forEach(elemento => {
+        console.log(elemento);
+        console.log(elemento.textContent);
+    });
 }
