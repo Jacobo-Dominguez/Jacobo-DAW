@@ -51,3 +51,22 @@ function listarLibros(PDO $pdo, ?string $genero = null): array
     $consulta->execute(['genero' => $genero]);
     return $consulta->fetchAll();
 }
+
+// Insertar un libro nuevo (siempre disponible) y devuelve su id
+function insertarLibro(PDO $pdo, array $datos): int
+{
+    $consulta = $pdo->prepare(
+        'INSERT INTO libros (isbn, titulo, autor, anio, genero, disponible)
+        VALUES (:isbn, :titulo, :autor, :anio, :genero, 1)'
+    );
+
+    $consulta->execute([
+        'isbn' => $datos['isbn'],
+        'titulo' => $datos['titulo'],
+        'autor' => $datos['autor'],
+        'anio' => (int) $datos['anio'],
+        'genero' => $datos['genero'],
+    ]);
+
+    return (int) $pdo->lastInsertId();
+}
