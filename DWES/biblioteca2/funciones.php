@@ -24,7 +24,7 @@ function conectar(): PDO
     }
 }
 
-// Cuenta los lirbos que estan en la estanteria (disponible = 1)
+// Cuenta los libros que estan en la estanteria (disponible = 1)
 function contarDisponibles(PDO $pdo): int
 {
     return (int) $pdo->query('SELECT COUNT(*) FROM libros WHERE disponible = 1')->fetchColumn();
