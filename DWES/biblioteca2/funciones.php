@@ -70,3 +70,21 @@ function insertarLibro(PDO $pdo, array $datos): int
 
     return (int) $pdo->lastInsertId();
 }
+
+
+/* 
+Cambia el estado de un libro y devuelve cuantas filas se han modificado (0 o 1)
+$disponible es el estado NUEVO: 1 = devolver, 0 = prestar
+*/
+function cambiarDisponible(PDO $pdo, int $id, int $disponible): int{
+    // El libro debe estar ahora en el estado contrario al que queremos
+    $estadoActual = $disponible === 1 ? 0: 1; 
+    $consulta = $pdo->prepare('UPDATE libros SET disponible = :nuevo WHERE id = :id AND disponible = :actual');
+
+    $consulta->execute([
+        'nuevo' => $disponible,
+        'id' => $id,
+        'actual' => $estadoActual,
+    ]);
+    return $consulta->rowCount();
+}

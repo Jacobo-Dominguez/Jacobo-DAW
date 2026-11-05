@@ -36,6 +36,7 @@
                     <th>Año</th>
                     <th>Género</th>
                     <th>Estado</th>
+                    <th>Acciones</th>
                 </tr>
             </thead>
             <tbody>
@@ -46,6 +47,17 @@
                         <td><?= e($libro['anio']) ?></td>
                         <td><?= e($libro['genero']) ?></td>
                         <td><?= e($libro['disponible'] == 1 ? 'Disponible' : 'Prestado') ?></td>
+                        <td><?= $libro['disponible'] == 1 ? 'Disponible' : 'Prestado'?></td>
+                        <td>
+                            <form method="post" action="accion.php">
+                                <input type="hidden" name="id" value="<?= e($libro['id'])?>">
+                                <?php if($libro['disponible'] == 1): ?>
+                                    <button name="accion" value="prestar">Prestar</button>
+                                <?php else: ?>
+                                    <button name="accion" value="devolver">Devolver</button>
+                                <?php endif; ?>
+                            </form>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
