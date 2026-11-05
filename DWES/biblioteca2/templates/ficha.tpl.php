@@ -1,3 +1,8 @@
+<?php
+/**
+ * @var array $libro
+ */
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

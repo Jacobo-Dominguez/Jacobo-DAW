@@ -1,3 +1,11 @@
+<?php
+/**
+ * @var array $libros
+ * @var array $generos
+ * @var string $genero
+ * @var int $disponibles
+ */
+?>
 <!DOCTYPE html>
 <html lang="en">
 

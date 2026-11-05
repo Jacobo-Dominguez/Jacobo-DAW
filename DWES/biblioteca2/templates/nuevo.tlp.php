@@ -1,3 +1,11 @@
+<?php
+/**
+ * @var array $datos
+ * @var array $errores
+ * @var array $generos
+ * @var int|null $nuevoId
+ */
+?>
 <!DOCTYPE html>
 <html lang="es">
 
