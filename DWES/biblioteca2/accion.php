@@ -25,6 +25,23 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST'){
     }elseif($accion === 'devolver'){
         $filas = cambiarDisponible($pdo, $id, 1);
         $mensaje = $filas === 0 ? 'No se ha podido cambiar el estado' : 'Libro devuelto correctamente';
+    }elseif ($accion === 'borrar'){
+        try {
+            $filas = borrarLibro($pdo, $id);
+            if($filas === 0){
+                http_response_code(404);
+                $mensaje = 'Este libro no existe';
+            }else{
+                $mensaje = 'Libro eliminado';
+            }
+        } catch (PDOException $e) {
+            // Solo tratamois el 1451 (el libro tiene prestamos); el resto sigue su camino
+            if(($e->errorInfo[1] ?? null) !== 1451){
+                throw $e;
+            }
+            http_response_code(409);
+            $mensaje = 'No se puede borrar: el libro tiene prestamos registrados';
+        }
     }else{
         http_response_code(400);
         $mensaje = 'Accion no valida';

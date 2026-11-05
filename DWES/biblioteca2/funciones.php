@@ -88,3 +88,10 @@ function cambiarDisponible(PDO $pdo, int $id, int $disponible): int{
     ]);
     return $consulta->rowCount();
 }
+
+// Borra un libro y devuelve cuantas filas se han eliminado (0 o 1)
+function borrarLibro(PDO $pdo, int $id): int{
+    $consulta = $pdo->prepare('DELETE FROM libros WHERE id = :id');
+    $consulta->execute(['id' => $id]);
+    return $consulta->rowCount();
+}

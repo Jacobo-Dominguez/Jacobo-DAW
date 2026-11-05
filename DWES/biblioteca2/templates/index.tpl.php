@@ -56,6 +56,7 @@
                                 <?php else: ?>
                                     <button name="accion" value="devolver">Devolver</button>
                                 <?php endif; ?>
+                                <button name="accion" value="borrar">Borrar</button>
                             </form>
                         </td>
                     </tr>
