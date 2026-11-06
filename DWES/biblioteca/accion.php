@@ -1,54 +1,51 @@
 <?php
-declare(strict_types=1);
 
+declare(strict_types=1);
 require_once __DIR__ . '/funciones.php';
 
+$pdo = conectar();
 $mensaje = '';
 
-// Estas acciones modifican datos: solo se admiten por POST
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+if ($_SERVER['REQUEST_METHOD'] !== 'POST'){
+    // Alguien ha abierto accion.php escribiendo la URL (GET)
     http_response_code(405);
-    header('Allow: POST');
-    $mensaje = 'Acción no permitida';
-} else {
-    $pdo = conectar();
-
-    // Todo llega como texto: validamos el id y la acción
-    $id     = filter_var($_POST['id'] ?? '', FILTER_VALIDATE_INT);
+    $mensaje = 'Esta accion solo se puede realizar desde el listado';
+}else{
+    // Recogery asegurar los tipos
     $accion = $_POST['accion'] ?? '';
+    $accion = is_string($accion) ? $accion : '';
+    $id = filter_var($_POST['id'] ?? '', FILTER_VALIDATE_INT);
 
-    if ($id === false || !is_string($accion) || !in_array($accion, ['prestar', 'devolver', 'borrar'], true)) {
+    if($id === false){
         http_response_code(400);
-        $mensaje = 'Petición no válida';
-    } elseif ($accion === 'prestar' || $accion === 'devolver') {
-        // prestar -> disponible = 0; devolver -> disponible = 1
-        $filas = cambiarDisponible($pdo, $id, $accion === 'devolver' ? 1 : 0);
-
-        if ($filas === 0) {
-            http_response_code(409);
-            $mensaje = 'No se ha podido cambiar el estado';
-        } else {
-            $mensaje = $accion === 'prestar' ? 'Libro prestado' : 'Libro devuelto';
-        }
-    } else { // borrar
+        $mensaje = 'Indenticador de libro no valido';
+    }elseif($accion === 'prestar'){
+        $filas = cambiarDisponible($pdo, $id, 0);
+        $mensaje = $filas === 0 ? 'No se ha podido cambiar el estado' : 'Libro prestado correctamente';
+    }elseif($accion === 'devolver'){
+        $filas = cambiarDisponible($pdo, $id, 1);
+        $mensaje = $filas === 0 ? 'No se ha podido cambiar el estado' : 'Libro devuelto correctamente';
+    }elseif ($accion === 'borrar'){
         try {
             $filas = borrarLibro($pdo, $id);
-            if ($filas === 0) {
+            if($filas === 0){
                 http_response_code(404);
-                $mensaje = 'Ese libro no existe';
-            } else {
+                $mensaje = 'Este libro no existe';
+            }else{
                 $mensaje = 'Libro eliminado';
             }
         } catch (PDOException $e) {
-            // 1451 = otra tabla (prestamos) referencia este libro
-            if (($e->errorInfo[1] ?? null) !== 1451) {
-                throw $e; // cualquier otro error no lo sabemos tratar
+            // Solo tratamois el 1451 (el libro tiene prestamos); el resto sigue su camino
+            if(($e->errorInfo[1] ?? null) !== 1451){
+                throw $e;
             }
             http_response_code(409);
-            $mensaje = 'No se puede borrar: el libro tiene préstamos registrados';
+            $mensaje = 'No se puede borrar: el libro tiene prestamos registrados';
         }
+    }else{
+        http_response_code(400);
+        $mensaje = 'Accion no valida';
     }
 }
 
-// Variable para la plantilla: $mensaje
-require __DIR__ . '/src/templates/accion.tlp.php';
+require __DIR__ . '/templates/accion.tpl.php';

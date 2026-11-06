@@ -1,21 +1,17 @@
 <?php
-declare(strict_types=1);
 
+declare(strict_types=1);
 require_once __DIR__ . '/funciones.php';
 
 $pdo = conectar();
 
-// $_GET['id'] llega como texto: lo validamos como entero
+// $_GET['id'] puede no existir o no ser un número: lo validamos
 $id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
 
-$libro = false;
-if ($id !== false) {
-    $libro = obtenerLibro($pdo, $id);
-}
-
-if ($libro === false) {
+// Si no es un entero valido no se busca
+$libro = $id === false ? false : obtenerLibro($pdo, $id); 
+if($libro === false){
     http_response_code(404);
 }
 
-// Variable para la plantilla: $libro (array o false)
-require __DIR__ . '/src/templates/ficha.tlp.php';
+require __DIR__ . '/templates/ficha.tpl.php'; 
