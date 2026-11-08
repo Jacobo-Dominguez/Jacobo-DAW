@@ -173,7 +173,7 @@ img {
     display: flex;
     justify-content: space-between;
     margin-top: 120px;
-    position: relative; /* para colocar las comillas con absolute */
+    position: relative;
 }
 
 .quotes {
@@ -183,7 +183,7 @@ img {
 }
 
 .card {
-    width: 31%;
+    width: 30%;
     background: #202a3c;
     border-radius: 8px;
     padding: 24px 20px;

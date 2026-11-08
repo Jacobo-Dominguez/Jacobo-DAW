@@ -23,14 +23,11 @@ ul {
 
 img {
     display: block;
-    max-width: 100%;
-    height: auto;
 }
 
 /* Caja centrada que usan todas las secciones */
 .container {
     width: 960px;
-    max-width: 90%;
     margin: auto;
 }
 
@@ -49,7 +46,6 @@ img {
     position: relative;
     background: #1C2431;
     padding-bottom: 30px;
-    overflow: hidden;
 }
 
 .bg-wave {
@@ -57,13 +53,7 @@ img {
     left: 0;
     bottom: 0;
     width: 100%;
-    pointer-events: none;
-}
-
-.bg-wave img {
-    width: 100%;
     height: auto;
-    display: block;
 }
 
 /* La cabecera y la ilustración se pintan ENCIMA de la onda */
@@ -97,8 +87,6 @@ img {
 
 .hero-img {
     margin: 0 auto;
-    max-width: 90%;
-    height: auto;
 }
 
 .hero h1 {
@@ -185,7 +173,7 @@ img {
     display: flex;
     justify-content: space-between;
     margin-top: 120px;
-    position: relative; /* para colocar las comillas con absolute */
+    position: relative;
 }
 
 .quotes {
@@ -195,7 +183,7 @@ img {
 }
 
 .card {
-    width: 31%;
+    width: 30%;
     background: #202a3c;
     border-radius: 8px;
     padding: 24px 20px;
@@ -231,12 +219,14 @@ img {
 
 /*  ACCESO ANTICIPADO  */
 .cta {
-    position: relative; /* así se pinta por encima del footer */
+    position: relative;
+    /* así se pinta por encima del footer */
     background: #212c44;
     border-radius: 10px;
     padding: 40px 24px 50px 24px;
     margin-top: 100px;
-    margin-bottom: -100px; /* se "mete" dentro del footer */
+    margin-bottom: -100px;
+    /* se "mete" dentro del footer */
     text-align: center;
 }
 
