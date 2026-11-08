@@ -10,6 +10,7 @@ body {
     color: white;
     font-family: "Open Sans", sans-serif;
     font-size: 16px;
+    overflow-x: hidden; /* Evita scroll horizontal al redimensionar la ventana */
 }
 
 a {
@@ -23,11 +24,14 @@ ul {
 
 img {
     display: block;
+    max-width: 100%;
+    height: auto;
 }
 
-/* Caja centrada que usan todas las secciones */
+/* Caja centrada fluida que usan todas las secciones */
 .container {
     width: 960px;
+    max-width: 90%; /* Se adapta automáticamente si la ventana mide menos de 960px */
     margin: auto;
 }
 
@@ -46,6 +50,7 @@ img {
     position: relative;
     background: #1C2431;
     padding-bottom: 30px;
+    overflow: hidden; /* Evita que la onda cause scroll horizontal al estirarse */
 }
 
 .bg-wave {
@@ -54,6 +59,7 @@ img {
     bottom: 0;
     width: 100%;
     height: auto;
+    pointer-events: none;
 }
 
 /* La cabecera y la ilustración se pintan ENCIMA de la onda */
@@ -87,6 +93,8 @@ img {
 
 .hero-img {
     margin: 0 auto;
+    max-width: 90%;
+    height: auto;
 }
 
 .hero h1 {
@@ -174,6 +182,7 @@ img {
     justify-content: space-between;
     margin-top: 120px;
     position: relative;
+    gap: 20px;
 }
 
 .quotes {
@@ -183,11 +192,10 @@ img {
 }
 
 .card {
-    width: 30%;
+    flex: 1;
     background: #202a3c;
     border-radius: 8px;
     padding: 24px 20px;
-    margin: 0 8px;
 }
 
 .card p {
@@ -219,14 +227,12 @@ img {
 
 /*  ACCESO ANTICIPADO  */
 .cta {
-    position: relative;
-    /* así se pinta por encima del footer */
+    position: relative; /* así se pinta por encima del footer */
     background: #212c44;
     border-radius: 10px;
     padding: 40px 24px 50px 24px;
     margin-top: 100px;
-    margin-bottom: -100px;
-    /* se "mete" dentro del footer */
+    margin-bottom: -100px; /* se "mete" dentro del footer */
     text-align: center;
 }
 
@@ -247,6 +253,7 @@ img {
 
 .cta-form input {
     flex: 1;
+    min-width: 0;
     height: 60px;
     border: none;
     border-radius: 30px;
@@ -275,6 +282,8 @@ img {
     align-items: flex-start;
     margin-top: 30px;
     font-size: 14px;
+    gap: 20px;
+    flex-wrap: wrap;
 }
 
 .footer-item {
@@ -313,146 +322,4 @@ img {
     display: flex;
     justify-content: center;
     align-items: center;
-}
-
-/* RESPONSIVE DESIGN (MÓVILES Y TABLETS) */
-@media (max-width: 768px) {
-
-    /* Cabecera */
-    .header {
-        padding: 24px 0;
-    }
-
-    .logo {
-        height: 28px;
-    }
-
-    .nav-list {
-        gap: 16px;
-        font-size: 13px;
-    }
-
-    /* Hero */
-    .hero h1 {
-        font-size: 24px;
-        line-height: 1.4;
-        margin-top: 36px;
-        margin-bottom: 20px;
-    }
-
-    .hero p {
-        font-size: 14px;
-        line-height: 1.5;
-    }
-
-    .btn-hero {
-        width: 240px;
-        height: 50px;
-    }
-
-    /* Características */
-    .features {
-        margin-top: 60px;
-    }
-
-    .feature {
-        width: 100%;
-        padding: 0 0 40px 0;
-    }
-
-    .feature img {
-        height: 80px;
-        margin-bottom: 20px;
-    }
-
-    /* Stay Productive */
-    .productive {
-        flex-direction: column;
-        margin-top: 50px;
-        gap: 30px;
-        text-align: center;
-    }
-
-    .productive-img,
-    .productive-text {
-        width: 100%;
-    }
-
-    .productive-text h2 {
-        font-size: 20px;
-        margin-bottom: 16px;
-    }
-
-    .productive-text p {
-        font-size: 14px;
-        margin-bottom: 16px;
-    }
-
-    /* Testimonios */
-    .testimonials {
-        flex-direction: column;
-        gap: 24px;
-        margin-top: 80px;
-    }
-
-    .quotes {
-        top: -24px;
-        left: 10px;
-        width: 30px;
-    }
-
-    .card {
-        width: 100%;
-        margin: 0;
-    }
-
-    /* Acceso anticipado (CTA) */
-    .cta {
-        padding: 35px 20px;
-        margin-top: 80px;
-        margin-bottom: -130px;
-    }
-
-    .cta h2 {
-        font-size: 18px;
-        margin-bottom: 16px;
-    }
-
-    .cta p {
-        font-size: 13px;
-        margin-bottom: 24px;
-    }
-
-    .cta-form {
-        flex-direction: column;
-        gap: 16px;
-    }
-
-    .cta-form input {
-        height: 50px;
-    }
-
-    .btn-cta {
-        width: 100%;
-        height: 50px;
-    }
-
-    /* Pie de página */
-    .footer {
-        padding: 190px 0 50px 0;
-    }
-
-    .footer-content {
-        flex-direction: column;
-        gap: 30px;
-    }
-
-    .footer-address {
-        width: 100%;
-    }
-
-    .social {
-        align-self: center;
-        margin-top: 10px;
-    }
 }
