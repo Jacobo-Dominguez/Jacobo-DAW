@@ -1,0 +1,481 @@
+/* ========================================================
+   ESTILOS GENERALES Y RESET
+   (Visto en UT3 - Primera y Segunda Clase)
+   ======================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Fundamental para calcular anchos con padding y borders */
+}
+
+body {
+    background-color: #181f2b; /* Color base oscuro del cuerpo */
+    color: #ffffff;
+    font-family: 'Open Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+}
+
+h1, h2, h3 {
+    font-family: 'Raleway', 'Open Sans', sans-serif;
+    font-weight: 700;
+}
+
+a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    display: block;
+}
+
+/* Contenedor central compartido para alinear el contenido con margin: auto */
+.container {
+    width: 1050px;
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+/* Estilo base para botones */
+.btn {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-weight: 700;
+    color: #ffffff;
+    transition: opacity 0.2s ease;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+
+/* ========================================================
+   ZONA SUPERIOR (Cabecera, Onda de Fondo e Ilustración)
+   Uso de position: relative en el contenedor padre y 
+   position: absolute en la onda para colocarla al fondo.
+   ======================================================== */
+.top-section {
+    position: relative;
+    background-color: #1c2430; /* Tono azul oscuro superior, contrastante con la onda */
+    overflow: hidden;
+    padding-bottom: 20px;
+}
+
+/* La onda decorativa va al fondo (bottom: 0) ocupando el 100% del ancho */
+.bg-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1; /* Queda debajo de los elementos interactivos */
+    pointer-events: none;
+}
+
+/* Cabecera con Flexbox para separar logo a la izquierda y menú a la derecha */
+.header {
+    position: relative;
+    z-index: 2; /* Por encima de la onda */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px 0 30px 0;
+}
+
+.logo {
+    height: 40px;
+}
+
+/* Menú de navegación en fila horizontal con Flexbox */
+.nav-list {
+    display: flex;
+    gap: 45px;
+    font-size: 15px;
+}
+
+.nav-list a {
+    color: #ffffff;
+}
+
+.nav-list a:hover {
+    text-decoration: underline;
+}
+
+/* Contenedor de la ilustración centrado */
+.hero-image-wrap {
+    position: relative;
+    z-index: 2; /* Por encima de la onda */
+    padding-top: 25px;
+}
+
+.hero-img {
+    max-width: 650px;
+    width: 90%;
+    margin: 0 auto;
+}
+
+
+/* ========================================================
+   CONTENIDO PRINCIPAL (MAIN)
+   El fondo es #181f2b, que coincide exactamente con el
+   relleno del SVG de la onda, creando una transición perfecta.
+   ======================================================== */
+main {
+    background-color: #181f2b;
+}
+
+/* ========================================================
+   HERO / TEXTO DE INTRODUCCIÓN
+   Centrado mediante Flexbox (flex-direction: column y align-items: center)
+   ======================================================== */
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 40px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    line-height: 1.4;
+    max-width: 720px;
+    margin-bottom: 24px;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 600px;
+    color: #c2c9d6;
+    margin-bottom: 30px;
+}
+
+/* Botón de Get Started con gradiente negro a rosa como en el diseño */
+.btn-hero {
+    width: 260px;
+    height: 52px;
+    border-radius: 30px;
+    font-size: 15px;
+    background: linear-gradient(to right, #1a1a1a, #f4a6b0);
+}
+
+
+/* ========================================================
+   CARACTERÍSTICAS (FEATURES)
+   Distribución 2x2 usando flex-wrap: wrap y justify-content: space-between
+   ======================================================== */
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-top: 110px;
+    row-gap: 70px;
+}
+
+.feature {
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.feature img {
+    height: 75px;
+    margin-bottom: 25px;
+}
+
+.feature h2 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.feature p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #c2c9d6;
+    max-width: 380px;
+}
+
+
+/* ========================================================
+   STAY PRODUCTIVE
+   Dos columnas alineadas horizontalmente con Flexbox
+   ======================================================== */
+.productive {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    margin-top: 130px;
+}
+
+.productive-img {
+    width: 48%;
+    max-width: 500px;
+}
+
+.productive-content {
+    width: 48%;
+}
+
+.productive-content h2 {
+    font-size: 36px;
+    line-height: 1.3;
+    max-width: 380px;
+    margin-bottom: 24px;
+}
+
+.productive-content p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #c2c9d6;
+    margin-bottom: 20px;
+}
+
+/* Enlace con icono de flecha alineado mediante inline-flex */
+.link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #62e0d9;
+    font-size: 15px;
+    border-bottom: 1px solid #62e0d9;
+    padding-bottom: 4px;
+}
+
+.link-arrow img {
+    width: 14px;
+    height: 14px;
+}
+
+
+/* ========================================================
+   TESTIMONIOS
+   3 tarjetas en fila horizontal con Flexbox.
+   Las comillas están con position: absolute respecto a .testimonials.
+   ======================================================== */
+.testimonials {
+    position: relative; /* Contexto de posicionamiento para las comillas */
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 150px;
+}
+
+/* Comillas decorativas posicionadas fuera del flujo */
+.quotes {
+    position: absolute;
+    top: -34px;
+    left: -8px;
+    z-index: 0;
+    width: 45px;
+}
+
+.testimonial-card {
+    position: relative;
+    z-index: 1; /* Pinta por encima de las comillas */
+    flex: 1;    /* Las 3 tarjetas tienen el mismo ancho proporcional */
+    background-color: #202a3c;
+    border-radius: 6px;
+    padding: 36px 24px 26px 24px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+}
+
+.testimonial-card p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #d0d5dd;
+    margin-bottom: 22px;
+}
+
+/* Autor alineado con Flexbox (avatar a la izquierda, textos a la derecha) */
+.author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.author-info h3 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.author-info small {
+    font-size: 10px;
+    color: #a0a8b8;
+    display: block;
+}
+
+
+/* ========================================================
+   TARJETA CTA (Get Early Access)
+   Superpuesta sobre el footer mediante margen inferior negativo
+   y position: relative con z-index alto.
+   ======================================================== */
+.cta {
+    position: relative;
+    z-index: 10; /* Se superpone visualmente sobre el footer */
+    width: 860px;
+    max-width: 90%;
+    margin: 110px auto -110px auto; /* El margen negativo la introduce en el footer */
+    background-color: #1c2230;
+    border-radius: 10px;
+    padding: 45px 55px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.cta h2 {
+    font-size: 26px;
+    margin-bottom: 18px;
+}
+
+.cta p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #c2c9d6;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+}
+
+/* Formulario con Flexbox para colocar input y botón en la misma fila */
+.cta-form {
+    display: flex;
+    gap: 24px;
+}
+
+.cta-form input {
+    flex: 1; /* Ocupa el espacio disponible */
+    height: 52px;
+    border-radius: 30px;
+    border: none;
+    outline: none;
+    padding: 0 28px;
+    font-size: 14px;
+    color: #333333;
+}
+
+.btn-cta {
+    width: 220px;
+    height: 52px;
+    border-radius: 30px;
+    background: linear-gradient(to right, #65e2d9, #339ecc);
+    font-size: 14px;
+}
+
+
+/* ========================================================
+   PIE DE PÁGINA (FOOTER)
+   Padding superior amplio para dejar espacio a la tarjeta CTA
+   superpuesta sin tapar el logo ni los enlaces.
+   ======================================================== */
+.footer {
+    background-color: #0b1523; /* Tono muy oscuro para el pie */
+    padding-top: 170px; /* Espacio para que la caja .cta no tape el contenido */
+    padding-bottom: 70px;
+}
+
+.footer-logo {
+    height: 48px;
+    margin-bottom: 35px;
+}
+
+/* Columnas del pie distribuidas mediante Flexbox */
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    font-size: 14px;
+}
+
+/* Columna de dirección con icono y texto alineados */
+.footer-col-address {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    width: 320px;
+    line-height: 1.5;
+    color: #d0d5dd;
+}
+
+/* Columna de contacto (teléfono y correo) */
+.footer-col-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: #d0d5dd;
+}
+
+.footer-icon {
+    width: 16px;
+    flex-shrink: 0;
+}
+
+.footer-col-address .footer-icon {
+    margin-top: 4px;
+}
+
+/* Listas de enlaces en columna vertical */
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.footer-links a {
+    color: #d0d5dd;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* Redes sociales */
+.footer-social {
+    display: flex;
+    gap: 14px;
+}
+
+/* Círculos con borde blanco alrededor de los iconos sociales */
+.social-link {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: border-color 0.2s ease;
+}
+
+.social-link img {
+    width: 15px;
+    height: 15px;
+}
+
+.social-link:hover {
+    border-color: #62e0d9;
+}
+
