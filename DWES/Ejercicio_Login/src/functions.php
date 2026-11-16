@@ -118,3 +118,10 @@ function crearUsuario(PDO $pdo, string $nombre, string $email, string $password)
         'contrasena' => password_hash($password, PASSWORD_DEFAULT),
     ]);
 }
+
+function buscarUsuarioPorEmail(PDO $pdo, string $email): array|false
+{
+    $consulta = $pdo->prepare('SELECT id,nombre,contrasena FROM usuarios WHERE email = :email');
+    $consulta->execute(['email' => $email]);
+    return $consulta->fetch();
+}
