@@ -24,7 +24,7 @@ Paso	        Qué haces	                                Archivos	               
                                                                                                                                 (créalo vacío si hace falta)
 
 3	            Login	                                    login.php,                          buscarUsuarioPorEmail(),        Mensaje genérico si falla; 
-                                                            templates/login.tpl.php             iniciarSesionUsuario(),         cambia al entrar                                             flash una sola vez; el SID 
+                                                            templates/login.tpl.php             iniciarSesionUsuario(),         cambia al entrar flash una sola vez; el SID 
                                                                                                 tomarFlash()                               
                                                             	             
                                                                                                     
