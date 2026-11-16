@@ -7,7 +7,7 @@
 </head>
 <body>
     <h1>Registro</h1>
-    <form action="POST">
+    <form method="POST">
         <p>
             <label>Nombre <input name="nombre" value="<?= e($nombre) ?> "></label>
             <?php if (isset($errores['nombre'])): ?>
@@ -31,8 +31,8 @@
 
         <p>
             <label>Repetir la contraseña <input type="password" name="password2"></label>
-            <?php if (isset($errores['password'])): ?>
-                <p class="error"><?= e($errores['password']) ?>
+            <?php if (isset($errores['password2'])): ?>
+                <p class="error"><?= e($errores['password2']) ?>
             </p><?php endif; ?>
         </p>
         <button>Registrate</button>

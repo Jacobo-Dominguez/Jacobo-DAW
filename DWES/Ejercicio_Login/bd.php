@@ -13,7 +13,7 @@ function conexion(): PDO{
         $pdo = new PDO(
             'mysql:host=localhost;dbname=login_dwes;charset=utf8mb4',
             'login_dwes',
-            'Login2026',
+            'Login2026.',
             [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
