@@ -1,0 +1,41 @@
+Orden de trabajo
+Paso	        Qué haces	                                Archivos	                    Funciones nuevas	                    Cómo compruebas
+0	            Crear la carpeta login/ en htdocs y 
+                comprobar que Apache y MySQL arrancan	    carpeta	                                —	                        http://localhost/login/ responde
+1	            Base de datos (el paso 1 del PDF)	        usuarios.sql	                        —	                        En phpMyAdmin ves la tabla con 
+                                                                                                                                2 usuarios y los hashes $2y$...
+1b	            Conexión PDO	                            bd.php	                            conexion()	                    Un script temporal que haga conexion() 
+                                                                                                                                y no dé error
+2a	            Registro: solo el formulario HTML	        registro.php, 
+                                                            templates/registro.tpl.php, 
+                                                            functions.php	                        e()	                        Se ve el formulario
+2b	            Registro: leer y validar, todavía sin 
+                base de datos	                            registro.php, functions.php	        campoTexto(), 
+                                                                                                campoPassword(), 
+                                                                                                validarRegistro()	            Los errores salen junto a cada campo 
+                                                                                                                                y se conservan nombre y email
+2c	            Registro: comprobar email repetido 
+                e insertar	                                functions.php, registro.php	        emailRegistrado(), 
+                                                                                                crearUsuario()	                El usuario aparece en phpMyAdmin 
+                                                                                                                                con hash; el email repetido da error, 
+                                                                                                                                no excepción
+
+2d	            Registro: flash y redirección al login	    registro.php	                    arrancarSesion()	            Tras registrarte vas a login.php 
+                                                                                                                                (créalo vacío si hace falta)
+
+3	            Login	                                    login.php,                          buscarUsuarioPorEmail(),        Mensaje genérico si falla; 
+                                                            templates/login.tpl.php             iniciarSesionUsuario(),         cambia al entrar                                             flash una sola vez; el SID 
+                                                                                                tomarFlash()                               
+                                                            	             
+                                                                                                    
+4	            Bienvenida (página privada)	                bienvenida.php, 
+                                                            templates/bienvenida.tpl.php	       ninguna	                    Sin sesión te manda al login; 
+                                                                                                                                el nombre sale escapado
+
+5	            Logout	                                    logout.php	                           cerrarSesion()	            Tras salir, bienvenida ya no es accesible
+
+6	            Retoques finales	                        registro.php, 
+                                                            login.php	                            ninguna	                    Con sesión iniciada, 
+                                                                                                                                ambas redirigen a bienvenida. 
+                                                                                                                                Después, la lista de 
+                                                                                                                                comprobaciones del PDF
