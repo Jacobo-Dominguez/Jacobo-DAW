@@ -38,7 +38,7 @@
 
 
     contenedor.addEventListener("dragover", (evento) => {
-        event.preventDefault();
+        evento.preventDefault();
         console.log("dragover");
     });
 
