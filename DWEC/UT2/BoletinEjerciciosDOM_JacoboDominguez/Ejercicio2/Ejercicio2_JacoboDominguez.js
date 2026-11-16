@@ -12,7 +12,7 @@
     y por un solo número que no sea ni la unidad ni si mismo
     */
 
-    const contenedor = document.querySelector(".tabla");
+    const contenedor = document.querySelector(".contenedor");
     const boton = document.querySelector(".calcular");
     const botonReset = document.querySelector(".resetear");
     const tabla = document.createElement("table");
