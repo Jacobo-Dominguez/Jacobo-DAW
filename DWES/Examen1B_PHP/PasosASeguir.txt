@@ -1,0 +1,48 @@
+Orden de trabajo
+Paso	                    Qué haces	                                            Archivos	                          Funciones nuevas	                                    Cómo compruebas
+Ejercicio 1				
+0	                        Copiar la carpeta a htdocs, renombrarla a               carpeta                                  —                               Apache y MySQL arrancan y http://localhost/…/index.php carga sin error de PHP
+                            dwes_examen1b_ejercicio1_apellido1_nombre 
+                            y crear src/templates/	
+
+1	                        Importar el .sql como root y crear el usuario           data/dwes_examen1b.sql                   —                               En phpMyAdmin ves 3 torneos, 6 jugadores y 10 inscripciones
+                            dwes_examen1b
+
+2                           Conexión PDO	                                        src/functions.php	                connectDB()	
+                                                                                                                        dump(connectDB());                  temporal en index.php no da error
+
+3	                        Función que lee y agrupa los torneos	                src/functions.php, 
+                                                                                    index.php	                        getTournamentsFromDB()	
+                                                                                                                        dump($tournaments);                 muestra 3 torneos con sus jugadores de mayor a menor puntuación
+
+4	                        Plantilla con el HTML de data/index.html	            src/templates/index.tpl.php, 
+                                                                                    src/functions.php	                     e()	                        Se ve el listado igual que data/index.html, con todo escapado
+
+5	                        Repasar el ejercicio 1	                                        —	                             —	                            Orden correcto, sin avisos de PHP y nombres con tilde bien
+
+
+Ejercicio 2				
+6	                        Copiar la carpeta del ejercicio 1 a 
+                            dwes_examen1b_ejercicio2_apellido1_nombre	                carpeta	                             —	                            Sigue funcionando igual
+
+7	                        Añadir el id del jugador a la consulta y 
+                            guardarlo en el array	                                src/functions.php	                     —	                            dump() muestra id en cada jugador
+
+8	                        Leer y validar op, crear el switch y la 
+                            redirección por defecto	                            index.php, src/functions.php	            readId(), 
+                                                                                                                        redirectToList()	                index.php sin op, o con ?op=lo_que_sea, redirige a lista_torneos
+
+9	                        Botón de borrar y enlace de actualizar 
+                            puntos en la plantilla	                            src/templates/index.tpl.php	                    —	                        Aparecen junto a cada jugador y torneo
+
+10	                        Borrar jugador	                                    index.php, src/functions.php	            deletePlayer()	                Desaparece de todos los torneos. Con id=abc no pasa nada y vuelve al listado
+
+11	                        Formulario de puntos por GET	                    index.php, src/functions.php, 
+                                                                                src/templates/puntos.tpl.php	        getTournamentById(), 
+                                                                                                                        getPlayersOfTournament()	        ?op=actualizar_puntos&id=2 muestra 4 jugadores con sus puntos. Con id=99 redirige al listado
+
+12	                        Validar y guardar por POST	                        index.php, src/functions.php	        validatePoints(), 
+                                                                                                                        updatePoints()	                    Puntos válidos: se guardan y vuelves al listado. 
+                                                                                                                                                            Puntos inválidos: error junto al campo, código 422 y datos conservados
+                                                                                                                                                            
+13	                        Pruebas finales	                                                —	                                —	                        Ver la lista del final
