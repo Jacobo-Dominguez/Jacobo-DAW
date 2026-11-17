@@ -1,3 +1,9 @@
+<?php
+
+/** @var string $flash */
+/** @var string $error */
+/** @var string $nombre */
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
