@@ -1,0 +1,189 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Public Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    background-color: #e6ecf8;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    color: black;
+    font-weight: bold;
+}
+
+img {
+    display: block;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.btn {
+    display: inline-block;
+    padding: 17px 32px;
+    border-radius: 5px;
+    background: #2566e3;
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+/* CABECERA */
+
+.header {
+    height: 70px;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+.nav {
+    display: flex;
+    gap: 30px
+}
+
+
+/* CONTENIDO PRINCIPAL */
+
+.hero {
+    height: 450px;
+}
+
+.hero-container {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(to right,
+            #2567e1 0%,
+            #28bc89 25%,
+            #eddd53 80%);
+    border: 1px solid black;
+}
+
+.hero-text {
+    width: 480px;
+    margin-left: 60px;
+}
+
+.hero-text h1 {
+    font-size: 15px;
+    line-height: 1.3;
+    margin-bottom: 24px;
+}
+
+.hero-text p {
+    line-height: 24px;
+    color: white;
+    margin-bottom: 24px;
+}
+
+.mobile {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 200px;
+    height: 200px;
+}
+
+/* FEATURES */
+
+.features {
+    border: 1px solid black;
+
+}
+
+.articles h3 {
+    font-size: 32px;
+}
+
+.features-text {
+    max-width: 560px;
+    margin-top: 24px;
+    line-height: 24px;
+    color: #9698a6;
+}
+
+.features-list {
+    display: flex;
+    gap: 28px;
+    margin-top: 66px;
+}
+
+.feature {
+    flex: 1;
+}
+
+.featureMarcada {
+    color: white;
+    background-color: #2567e1;
+}
+
+.feature h3 {
+    color: black;
+}
+
+.feature img {
+    width: 72px;
+    height: 72px;
+}
+
+.feature h3 {
+    font-size: 20px;
+    margin: 24px 0 16px;
+}
+
+.feature p {
+    line-height: 24px;
+    color: black;
+}
+
+/* PRECIOS */
+
+.precios {
+    background-color: #fafafa;
+    padding: 70px 0;
+    border: 1px solid black;
+}
+
+.articles-list {
+    display: flex;
+    gap: 16px;
+    margin-top: 50px;
+}
+
+.card {
+    flex: 1;
+    background-color: #FFFFFF;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+    font-size: 20px;
+    line-height: 1.4;
+    margin: 12px 0 8px;
+}
+
+.card p {
+    font-size: 15px;
+    line-height: 23px;
+    font-weight: 400;
+    color: #000000;
+}
