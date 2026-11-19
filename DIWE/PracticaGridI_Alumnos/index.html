@@ -6,125 +6,278 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trace</title>
     <link rel="stylesheet" href="public/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 
 <body>
     <!-- CABECERA -->
-    <header>
-        <div class="container header-container">
-            <a href="#"><img src="public/images/logo.svg" alt="logo"></a>
-            <nav>
-                <ul class="nav">
-                    <li><a href="#">Caracteristicas</a></li>
-                    <li><a href="#">Productos</a></li>
-                    <li><a href="#">Iniciar Sesión</a></li>
-                    <a href="#" class="btn">Descargar</a>
-                </ul>
-            </nav>
-        </div>
+    <header class="cabecera contenedor">
+        <a href="#" class="cabecera__logo">
+            <img src="public/images/logo.svg" alt="Trace">
+        </a>
+        <nav>
+            <ul class="menu">
+                <li><a href="#">Caracteristicas</a></li>
+                <li><a href="#">Productos</a></li>
+                <li><a href="#">Iniciar Sesión</a></li>
+                <li>
+                    <a href="#" class="boton boton--azul">
+                        Descargar
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-download" viewBox="0 0 16 16">
+                            <path
+                                d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5" />
+                            <path
+                                d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z" />
+                        </svg>
+                    </a>
+                </li>
+            </ul>
+        </nav>
     </header>
 
-    <main>
+    <main class="contenedor">
         <!-- SECCION INICIAL -->
         <section class="hero">
-            <div class="container hero-container">
-                <div class="hero-text">
-                    <h1>Tu vida simplificada en la palma de tu manos</h1>
-                    <p>Vestibulum ac accumsan nulla, eget bibendum erat. Nullam lacinia sed felis cursus sodales.</p>
-                    <a href="#" class="btn2">Ver demo</a>
-                    <a href="#" class="btn3">Descargar</a>
-
-                    <h1>+200,000 Usuarios</h1>
-                    <h1>+50 Paises</h1>
+            <div class="hero__contenido">
+                <h1 class="hero__titulo">Tu vida simplificada en la palma de tu manos</h1>
+                <p class="hero__texto">
+                    Vestibulum ac accumsan nulla, eget bibendum erat. Nullam lacinia sed felis cursus sodales.
+                </p>
+                <div class="hero__botones">
+                    <a href="#" class="boton boton--demo">
+                        Ver demo
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-play-circle" viewBox="0 0 16 16">
+                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                            <path
+                                d="M6.271 5.055a.5.5 0 0 1 .52.038l3.5 2.5a.5.5 0 0 1 0 .814l-3.5 2.5A.5.5 0 0 1 6 10.5v-5a.5.5 0 0 1 .271-.445" />
+                        </svg>
+                    </a>
+                    <a href="#" class="boton boton--oscuro">
+                        Descargar
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-download" viewBox="0 0 16 16">
+                            <path
+                                d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5" />
+                            <path
+                                d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z" />
+                        </svg>
+                    </a>
                 </div>
-                <img class="mobile" src="public/images/1.png" alt="movil">
+
+                <div class="hero__estadisticas">
+                    <p class="estadistica">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-people-fill" viewBox="0 0 16 16">
+                            <path
+                                d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5.784 6A2.24 2.24 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.3 6.3 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1zM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5" />
+                        </svg>
+                        +200,000 Usuarios
+                    </p>
+                    <span class="hero__separador"></span>
+                    <p class="estadistica">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-globe-europe-africa" viewBox="0 0 16 16">
+                            <path
+                                d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0M3.668 2.501l-.288.646a.847.847 0 0 0 1.479.815l.245-.368a.81.81 0 0 1 1.034-.275.81.81 0 0 0 .724 0l.261-.13a1 1 0 0 1 .775-.05l.984.34q.118.04.243.054c.784.093.855.377.694.801-.155.41-.616.617-1.035.487l-.01-.003C8.274 4.663 7.748 4.5 6 4.5 4.8 4.5 3.5 5.62 3.5 7c0 1.96.826 2.166 1.696 2.382.46.115.935.233 1.304.618.449.467.393 1.181.339 1.877C6.755 12.96 6.674 14 8.5 14c1.75 0 3-3.5 3-4.5 0-.262.208-.468.444-.7.396-.392.87-.86.556-1.8-.097-.291-.396-.568-.641-.756-.174-.133-.207-.396-.052-.551a.33.33 0 0 1 .42-.042l1.085.724c.11.072.255.058.348-.035.15-.15.415-.083.489.117.16.43.445 1.05.849 1.357L15 8A7 7 0 1 1 3.668 2.501" />
+                        </svg>
+                        +50 Países
+                    </p>
+                </div>
             </div>
+            <img class="hero__imagen" src="public/images/1.png"
+                alt="Mano sujetando un teléfono móvil con varias aplicaciones">
         </section>
 
         <!-- SECCION CARACTERÍSTICAS -->
-        <section class="features">
-            <div class="container">
-                <article class="feature">
+        <section class="seccion">
+            <h2 class="seccion__titulo">Características</h2>
+
+            <div class="caracteristicas">
+                <img class="caracteristicas__imagen" src="public/images/4.png"
+                    alt="Mano sujetando un móvil con la aplicación Trace abierta">
+
+                <article class="tarjeta tarjeta--activa">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-chevron-left" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd"
+                            d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0" />
+                    </svg>
                     <div>
-                        <img src="public/images/4.png" alt="mobile2">
+                        <h3 class="tarjeta__titulo">Lorem ipsum dolor sit amet.</h3>
+                        <p class="tarjeta__texto">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis
+                            cumque vel quod similique ipsum eum cum corporis! Reprehenderit, dolores eaque.
+                        </p>
                     </div>
                 </article>
-                <article class="featureMarcada">
-                    <h3>Lorem ipsum dolor sit amet.</h3>
-                    <p>Lopsum dolor sit amet, consectetur adipiscing elit. Nunc vel justo sem. Sed at arcu ex.em is</p>
+
+                <article class="tarjeta">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-chevron-left" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd"
+                            d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0" />
+                    </svg>
+                    <div>
+                        <h3 class="tarjeta__titulo">Lorem ipsum dolor sit amet.</h3>
+                        <p class="tarjeta__texto">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis
+                            cumque vel quod similique ipsum eum cum corporis! Reprehenderit, dolores eaque.</p>
+                    </div>
                 </article>
-                <article class="feature">
-                    <h3>Lorem ipsum dolor sit amet.</h3>
-                    <p>Lopsum dolor sit amet, consectetur adipiscing elit. Nunc vel justo sem. Sed at arcu ex.em is</p>
+
+                <article class="tarjeta">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-chevron-left" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd"
+                            d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0" />
+                    </svg>
+                    <div>
+                        <h3 class="tarjeta__titulo">Lorem ipsum dolor sit amet.</h3>
+                        <p class="tarjeta__texto">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis
+                            cumque vel quod similique ipsum eum cum corporis! Reprehenderit, dolores eaque.</p>
+                    </div>
                 </article>
-                <article class="feature">
-                    <h3>Lorem ipsum dolor sit amet.</h3>
-                    <p>Lopsum dolor sit amet, consectetur adipiscing elit. Nunc vel justo sem. Sed at arcu ex.em is</p>
-                </article>
-                <article class="feature">
-                    <h3>Lorem ipsum dolor sit amet.</h3>
-                    <p>Lopsum dolor sit amet, consectetur adipiscing elit. Nunc vel justo sem. Sed at arcu ex.em is</p>
+
+                <article class="tarjeta">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-chevron-left" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd"
+                            d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0" />
+                    </svg>
+                    <div>
+                        <h3 class="tarjeta__titulo">Lorem ipsum dolor sit amet.</h3>
+                        <p class="tarjeta__texto">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis
+                            cumque vel quod similique ipsum eum cum corporis! Reprehenderit, dolores eaque.</p>
+                    </div>
                 </article>
             </div>
         </section>
 
-
         <!-- PRECIOS -->
         <section class="precios">
-            <div class="container">
-                <h2>Precios</h2>
-                <div class="precios-list">
-                    <article class="card">
-                        <h3>Intro</h3>
-                        <h3>$5 USD/mes</h3>
-                        <p>Plan basico para proyectos hobbie o prototipos</p>
-                        <ul>
-                            <li>1000 Descargas</li>
-                            <li>1000 Subidas</li>
-                            <li>1 GB de Almacenamiento</li>
-                        </ul>
-                    </article>
+            <h2 class="seccion__titulo">Precios</h2>
 
-                    <article class="card">
-                        <h3>Personal</h3>
-                        <h3>$10 USD/mes</h3>
-                        <p>Plan personal para proyectos pequeños</p>
-                        <ul>
-                            <li>5000 Descargas</li>
-                            <li>5000 Subidas</li>
-                            <li>5 GB de Almacenamiento</li>
-                        </ul>
-                    </article>
+            <div class="planes">
 
-                    <article class="card">
-                        <h3>Profesional</h3>
-                        <h3>$15 USD/mes</h3>
-                        <p>Plan para proyectos profesionales y comerciales</p>
-                        <ul>
-                            <li>15000 Descargas</li>
-                            <li>15000 Subidas</li>
-                            <li>15 GB de Almacenamiento</li>
-                        </ul>
-                    </article>
+                <article class="plan">
+                    <h3 class="plan__nombre">Intro</h3>
+                    <p class="plan__precio">$5 <span>USD / mes</span></p>
+                    <p class="plan__descripcion">Plan básico para proyectos hobbie o prototipos.</p>
+                    <ul class="plan__lista">
+                        <li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+                            </svg>1,000 Descargas</li>
+                        <li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+                            </svg>1,000 Subidas</li>
+                        <li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+                            </svg>1 GB de almacenamiento</li>
+                    </ul>
+                    <a href="#" class="boton boton--azul boton--completo">Escoger Plan</a>
+                </article>
 
-                    <article class="card">
-                        <h3>Ultimate</h3>
-                        <h3>$30 USD/mes</h3>
-                        <p>Plan para equipos y proyectos enterprise</p>
-                        <ul>
-                            <li>40000 Descargas</li>
-                            <li>40000 Subidas</li>
-                            <li>40 GB de Almacenamiento</li>
-                        </ul>
-                    </article>
-                </div>
+                <article class="plan plan--oscuro">
+                    <h3 class="plan__nombre">Personal</h3>
+                    <p class="plan__precio">$10 <span>USD / mes</span></p>
+                    <p class="plan__descripcion">Plan personal para proyectos pequeños.</p>
+                    <ul class="plan__lista">
+                        <li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+                            </svg>5,000 Descargas</li>
+                        <li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+                            </svg>5,000 Subidas</li>
+                        <li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+                            </svg>5GB de almacenamiento</li>
+                    </ul>
+                    <a href="#" class="boton boton--azul boton--completo">Escoger Plan</a>
+                </article>
+
+                <article class="plan">
+                    <h3 class="plan__nombre">Profesional</h3>
+                    <p class="plan__precio">$15 <span>USD / mes</span></p>
+                    <p class="plan__descripcion">Plan para proyectos profesionales y comerciales.</p>
+                    <ul class="plan__lista">
+                        <li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+                            </svg>15,000 Descargas</li>
+                        <li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+                            </svg>15,000 Subidas</li>
+                        <li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+                            </svg>15 GB de almacenamiento</li>
+                    </ul>
+                    <a href="#" class="boton boton--azul boton--completo">Escoger Plan</a>
+                </article>
+
+                <article class="plan">
+                    <h3 class="plan__nombre">Ultimate</h3>
+                    <p class="plan__precio">$30 <span>USD / mes</span></p>
+                    <p class="plan__descripcion">Plan para equipos y proyecto enterprise.</p>
+                    <ul class="plan__lista">
+                        <li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+                            </svg>40,000 Descargas</li>
+                        <li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+                            </svg>40,000 Subidas</li>
+                        <li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+                            </svg>40 GB de almacenamiento</li>
+                    </ul>
+                    <a href="#" class="boton boton--azul boton--completo">Escoger Plan</a>
+                </article>
+
             </div>
         </section>
     </main>
 
-    <footer>
 
+    <!-- FOOTER -->
 
+    <footer class="pie contenedor">
+        <div class="pie__marca">
+            <img src="public/images/logo.svg" alt="Trace">
+            <p class="pie__copyright">@ 2026 Trace Todos los derechos reservados.</p>
+        </div>
+
+        <nav>
+            <ul class="pie__enlaces">
+                <li><a href="#">Términos y Condiciones</a></li>
+                <li><a href="#">Política de Privacidad</a></li>
+                <li><a href="#">Trabajos</a></li>
+                <li><a href="#">Soporte &amp; Ayuda</a></li>
+            </ul>
+        </nav>
     </footer>
 </body>
 
