@@ -1,13 +1,10 @@
-/* ===== RESET Y BASE ===== */
 * {
-    box-sizing: border-box;
-    /* width y height incluyen padding y borde */
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 :root {
-    /* Variables CSS: así cambiamos un color en un solo sitio */
     --azul: #2563eb;
     --marino: #051030;
     --fondo: #e6ecf8;
@@ -33,24 +30,25 @@ ul {
     list-style: none;
 }
 
-/* Centra el contenido con un ancho máximo */
+
 .contenedor {
-    max-width: 1112px;
+    max-width: 1200px;
     margin: 0 auto;
 }
 
-/* ===== BOTONES ===== */
+/* BOTONES */
+
 .boton {
     display: inline-flex;
-    /* texto e icono en fila */
     align-items: center;
     justify-content: center;
+    color: #FFF;
+    font-weight: 700;
     gap: 10px;
-    padding: 12px 15px;
+    padding: 15px 15px;
     border-radius: 4px;
     font-size: 15px;
-    font-weight: 700;
-    color: #fff;
+
 }
 
 .boton--azul {
@@ -67,18 +65,19 @@ ul {
 
 .boton--oscuro,
 .boton--demo {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 400;
-    padding: 14px;
 }
 
+/* TODO REVISAR ESTE BOTON */
 .boton--completo {
     width: 100%;
     font-weight: 400;
-    padding: 12px;
 }
 
-/* ===== CABECERA ===== */
+
+/* CABECERA */
+
 .cabecera {
     display: flex;
     justify-content: space-between;
@@ -86,12 +85,9 @@ ul {
     height: 65px;
     margin-top: 37px;
     position: relative;
-    z-index: 2;
-    /* la cabecera queda por encima del hero */
 }
 
 .cabecera__logo {
-    align-self: flex-start;
     display: flex;
     align-items: center;
     width: 190px;
@@ -102,7 +98,6 @@ ul {
 
 .cabecera__logo img {
     width: 100px;
-    /* ajústalo al tamaño de tu logo */
 }
 
 .menu {
@@ -113,20 +108,17 @@ ul {
     font-size: 15px;
 }
 
-/* ===== HERO (Flexbox) ===== */
+/* HERO */
+
 .hero {
     display: flex;
     justify-content: space-between;
-    /* texto a la izquierda, imagen a la derecha */
     align-items: flex-start;
-    /* cada hijo se pega arriba */
-    height: 452px;
+    height: 450px;
     padding: 0 27px 0 46px;
     border-radius: 20px;
     background: linear-gradient(to right, #2563eb, #22bf8b 50%, #f3e04d);
     color: #fff;
-    margin-bottom: 89px;
-    /* hueco para lo que sobresale de la imagen */
 }
 
 .hero__contenido {
@@ -143,7 +135,7 @@ ul {
 
 .hero__texto {
     font-size: 17px;
-    line-height: 1.7;
+    line-height: 16px;
     margin-bottom: 38px;
 }
 
@@ -167,8 +159,10 @@ ul {
     font-weight: 300;
 }
 
-.estadistica img {
+.estadistica svg {
     width: 26px;
+    height: 26px;
+    flex-shrink: 0;
 }
 
 .hero__separador {
@@ -180,34 +174,32 @@ ul {
 .hero__imagen {
     width: 459px;
     height: 513px;
-    /* más alto que el hero (452px): sobresale */
     margin-top: 28px;
-    object-fit: cover;
-    /* recorta la foto sin deformarla */
     border-radius: 12px;
     flex-shrink: 0;
-    /* evita que flex la encoja */
 }
 
-/* ===== SECCIONES ===== */
+/* SECCIONES */
+
 .seccion {
     margin-bottom: 60px;
+    margin-top: 150px;
 }
 
 .seccion__titulo {
-    margin: 40px 0;
+    margin: 20px 0 40px;
     font-size: 38px;
     font-weight: 300;
     text-align: center;
 }
 
-/* ===== CARACTERÍSTICAS (Grid) ===== */
+
+/* CARACTERISTICAS */
+
 .caracteristicas {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    /* dos columnas iguales */
     grid-template-rows: repeat(4, 1fr);
-    /* cuatro filas iguales */
     column-gap: 19px;
     row-gap: 10px;
     height: 612px;
@@ -215,10 +207,8 @@ ul {
 
 .caracteristicas__imagen {
     grid-row: 1 / 5;
-    /* ocupa de la fila 1 a la 4 (las 4 filas) */
     width: 100%;
     height: 100%;
-    object-fit: cover;
     border-radius: 4px;
 }
 
@@ -231,15 +221,22 @@ ul {
     border-radius: 4px;
 }
 
+.tarjeta .bi-chevron-left {
+    color: var(--azul);
+    width: 30px;
+    height: 30px;
+}
+
 .tarjeta--activa {
     background-color: var(--azul);
     color: #fff;
 }
 
-.tarjeta img {
-    width: 10px;
-    flex-shrink: 0;
+.tarjeta--activa .bi-chevron-left {
+    color: #fff;
 }
+
+
 
 .tarjeta__titulo {
     font-size: 17px;
@@ -252,7 +249,8 @@ ul {
     line-height: 1.4;
 }
 
-/* ===== PRECIOS (Flexbox) ===== */
+/* PRECIOS */
+
 .planes {
     display: flex;
     gap: 18px;
@@ -315,22 +313,24 @@ ul {
     margin-bottom: 12px;
 }
 
-.plan__lista img {
-    width: 16px;
+.plan__lista svg {
+    flex-shrink: 0;
+    color: var(--azul);
 }
 
 .plan .boton {
     margin-top: auto;
-    /* empuja el botón al final de la tarjeta */
 }
 
-/* ===== FOOTER (Flexbox) ===== */
+/* FOOTER  */
+
 .pie {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 22px 20px;
     margin-bottom: 40px;
+    margin-top: 60px;
     background-color: var(--marino);
     border-radius: 8px;
     color: #fff;
@@ -350,4 +350,139 @@ ul {
     display: flex;
     gap: 18px;
     font-size: 15px;
+}
+
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1240px) {
+    .contenedor {
+        margin-inline: 20px;
+    }
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+    .hero {
+        padding: 0 30px;
+    }
+
+    .hero__titulo {
+        font-size: 38px;
+        margin-bottom: 28px;
+    }
+
+    .hero__imagen {
+        width: 360px;
+        height: auto;
+        aspect-ratio: 459 / 513;
+    }
+
+    .seccion {
+        margin-top: 100px;
+    }
+
+    .planes {
+        flex-wrap: wrap;
+    }
+
+}
+
+/* MÓVIL */
+@media (max-width: 768px) {
+
+    .cabecera__logo {
+        width: 140px;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: stretch;
+        height: auto;
+        padding: 0 20px;
+    }
+
+    .hero__contenido {
+        padding-top: 30px;
+    }
+
+    .hero__titulo {
+        font-size: 30px;
+        margin-bottom: 20px;
+    }
+
+    .hero__texto {
+        font-size: 16px;
+        margin-bottom: 28px;
+    }
+
+    .hero__botones {
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+    }
+
+    .hero__estadisticas {
+        flex-wrap: wrap;
+        gap: 16px 24px;
+    }
+
+    .estadistica {
+        font-size: 18px;
+    }
+
+    .hero__imagen {
+        width: 100%;
+        max-width: 320px;
+        margin: 30px auto;
+    }
+
+    .seccion {
+        margin-top: 60px;
+    }
+
+    .seccion__titulo {
+        font-size: 30px;
+    }
+
+    /* Características: una columna */
+    .caracteristicas {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        height: auto;
+        row-gap: 12px;
+    }
+
+    .caracteristicas__imagen {
+        grid-row: auto;
+        height: 320px;
+    }
+
+    .tarjeta {
+        gap: 16px;
+        padding: 20px 18px;
+    }
+
+    /* Planes: 1 por fila */
+    .plan {
+        flex-basis: 100%;
+        min-height: 0;
+    }
+
+    /* Footer apilado */
+    .pie {
+        flex-direction: column;
+        gap: 24px;
+        text-align: center;
+    }
+
+    .pie__marca img {
+        margin-inline: auto;
+    }
+
+    .pie__enlaces {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 18px;
+    }
 }
