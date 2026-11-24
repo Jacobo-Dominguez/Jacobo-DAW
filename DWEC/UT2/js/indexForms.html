@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INDEX FORMULARIOS</title>
+</head>
+
+<body>
+    <h2>Formualario 1</h2>
+    <form id="idForm1" name="nDatos1">
+        <br>
+        <input type="text" id="idNombre" name="nTexto" value="valor del texto">
+        <br>
+        <br>
+        <input type="url" id="idUrl" name="nUrl" value="https://iesmartinezm.es">
+    </form>
+    <br>
+    <br>
+    <br>
+    <h2>Formulario 2</h2>
+    <form id="idForm2" name="nDatos2">
+        <label for="idTexto1">input text</label>
+        <input type="text" id="idTexto1" name="nTexto1" value="valor texto 1">
+        <textarea name="nTextArea1" id="idTextArea1" rows="10" cols="20" placeholder="Escribe algo"></textarea>
+        <br>
+        <br>
+        <br>
+        <label for="idrbtn1">SI</label>
+        <input type="radio" id="idrbtn1" name="nrbtn1" value="Si">
+        <label for="idrbtn2">NO</label>
+        <input type="radio" id="idrbtn2" name="nrbtn1" value="No" check <br>ed>
+
+        <br>
+        <br>
+        <br>
+
+        <label for="idCheck1">Bocadillo</label>
+        <input type="checkbox" id="idCheck1" name="comidas" value="bocadillo" />
+
+        <label for="idCheck2">Fruta</label>
+        <input type="checkbox" id="idCheck2" name="comidas" value="fruta" />
+
+        <label for="idCheck3">Pastelito</label>
+        <input type="checkbox" id="idCheck3" name="comidas" value="pastelito" />
+        <br><br>
+
+        <label for="idLenguajes">Selecciona el lenguaje que mas coraje os dé</label>
+        <select id="idLenguajes">
+            <option disabled value="0" selected>Elige uno</option>
+            <option value="2">JavaScript</option>
+            <option value="4">C++</option>
+            <option value="6">PHP</option>
+            <option value="8">Java</option>
+        </select>
+        <br>
+        <br>
+        <br>
+
+        <input type="text" list="idFrutas" id="idFrutas1"></input>
+        <datalist id="idFrutas">
+            <option value="1"> Sandia</option>
+            <option value="2"> Melón</option>
+            <option value="3"> Manzana</option>
+            <option value="4"> Aguacate</option>
+        </datalist>
+
+
+
+    </form>
+    <script src="12.forms1.js"></script>
+</body>
+
+</html>

@@ -51,5 +51,79 @@
         }
     }
 
+    for (let elemento of radioButtons) {
+        elemento.addEventListener("change", function (e) {
+            console.log(elemento.value);
+            console.log(this.value);
+            console.log(e.target.value);
+        })
+    }
+
+    //let checkboxes = document.querySelectorAll('input[name="comidas"]');
+    let checkboxes = document.getElementsByName("comidas");
+    console.log("Hay " + checkboxes.length);
+
+    checkboxes.forEach(elemento => {
+        //console.log(elemento);
+        console.log(elemento.value);
+        console.log(elemento.previousElementSibling.textContent);
+        if (elemento.checked) {
+            console.log(`La opcion marcada es ${elemento.value}`)
+        }
+        elemento.addEventListener("change", function (e) {
+            if (elemento.checked) {
+                console.log(`Voy a comer un ${elemento.previousElementSibling.textContent}`)
+            } else {
+                console.log(`Pos ya no voy a comer un ${elemento.previousElementSibling.textContent}`)
+            }
+        })
+    });
+
+    let seleccion = document.querySelector("#idLenguajes");
+    console.log(seleccion);
+    for (let elemento of seleccion) {
+        console.log(elemento);
+        console.log(elemento.value);
+        console.log(elemento.textContent);
+        if (elemento.selected) {
+            console.log(`La opcion seleccionada es ${elemento.value} y esta en la posicion ${seleccion.selectedIndex}`)
+        }
+    }
+
+    Array.from(seleccion.options).forEach(elemento => {
+        console.log(`El lenguaje elegido es ${elemento.value} y tiene el valor ${elemento.textContent}`)
+    });
+    console.log(seleccion.options[seleccion.selectedIndex].value)
+
+    seleccion.addEventListener("change", function (e) {
+        console.log(`El indice seleccionado es ${seleccion.selectedIndex}`);
+        console.log("El valor del elemento seleccionado es " + seleccion.options[seleccion.selectedIndex].value);
+        console.log("El texto del elemento seleccionado es " + seleccion.options[seleccion.selectedIndex].textContent)
+    });
+
+    //Datalist
+
+    let listaDatos = document.querySelector("#idFrutas");
+    Array.from(listaDatos.options).forEach(elemento => {
+        console.log(elemento.value);
+        console.log(elemento.textContent);
+    });
+
+
+    let cajaEntrada = document.querySelector("#idFrutas1");
+
+    cajaEntrada.addEventListener("change", function (e) {
+        console.log(cajaEntrada.value);
+        console.log(e.target.va)
+        //console.log(cajaEntrada.textContent);
+
+        let opcionSeleccionada = Array.from(listaDatos.options).find((e) => e.value === cajaEntrada.value);
+        if (opcionSeleccionada !== undefined) {
+            console.log(`${opcionSeleccionada.textContent}`)
+        }
+    });
+
+
+
 
 }
