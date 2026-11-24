@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café 2DAW - La Cafetería</title>
+
+    <!-- Fuentes: Pacifico (títulos script) y Nunito (texto). Aproximadas a la imagen:
+       si el profesor indicó otras, cámbialas aquí y en styles.css -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Pacifico&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ========== CABECERA + HERO ========== -->
+    <header class="cabecera" id="inicio" <video class="cabecera__video" autoplay muted loop playsinline>
+        <source src="videos/welcome-video.mp4" type="video/mp4">
+        </video>
+        <div class="cabecera__marca">
+            <a class="logo" href="#inicio">
+                <span class="logo__nombre">Café 2DAW</span>
+                <span class="logo__lema">LA CAFETERÍA</span>
+            </a>
+        </div>
+
+        <nav class="menu-principal" aria-label="Navegación principal">
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#galeria">Blog</a></li>
+                <li><a href="#ubicacion">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero contenedor">
+            <div class="hero__tarjeta">
+                <p class="hero__sobretitulo">Déjate sorprender</p>
+                <h1 class="hero__titulo">TE GUSTARÁ</h1>
+                <p class="hero__texto">Trabajamos sólo con los mejores ingredientes. Una vez lo pruebes, nuestro café
+                    será la mejor forma de empezar tu rutina diaria.</p>
+                <a class="boton" href="#ubicacion">Visítanos</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ========== LOS MÁS VENDIDOS ========== -->
+        <section class="vendidos" id="servicios">
+            <div class="contenedor">
+                <h2 class="titulo-seccion">Los más vendidos</h2>
+
+                <div class="vendidos__rejilla">
+                    <article class="tarjeta">
+                        <h3 class="tarjeta__titulo">Café expresso del valle Hayes</h3>
+                        <img class="tarjeta__img" src="images/pro1.jpg" alt="Taza blanca de café con nata y chocolate">
+                        <p class="tarjeta__texto">Chocolate amargo, melaza, malta tostado</p>
+                        <button class="boton" type="button">Añadir al carrito $10</button>
+                    </article>
+
+                    <article class="tarjeta">
+                        <h3 class="tarjeta__titulo">Café expresso del valle Hayes</h3>
+                        <img class="tarjeta__img" src="images/pro2.jpg" alt="Taza azul de café con una galleta">
+                        <p class="tarjeta__texto">Chocolate amargo, melaza, malta tostado</p>
+                        <button class="boton" type="button">Añadir al carrito $10</button>
+                    </article>
+
+                    <article class="tarjeta">
+                        <h3 class="tarjeta__titulo">Café expresso del valle Hayes</h3>
+                        <img class="tarjeta__img" src="images/pro3.jpg"
+                            alt="Café con dibujo de latte art sobre mesa de madera">
+                        <p class="tarjeta__texto">Chocolate amargo, melaza, malta tostado</p>
+                        <button class="boton" type="button">Añadir al carrito $10</button>
+                    </article>
+
+                    <article class="tarjeta">
+                        <h3 class="tarjeta__titulo">Café expresso del valle Hayes</h3>
+                        <img class="tarjeta__img" src="images/pro4.jpg" alt="Rosca de canela glaseada en un plato">
+                        <p class="tarjeta__texto">Chocolate amargo, melaza, malta tostado</p>
+                        <button class="boton" type="button">Añadir al carrito $10</button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== ENERGÍA HELADA ========== -->
+        <section class="promo">
+            <div class="contenedor">
+                <div class="promo__caja">
+                    <img class="promo__img" src="images/new-pro.webp" alt="Café helado y café espuma, producto nuevo">
+                    <div class="promo__texto">
+                        <h2 class="promo__titulo">Presentamos la energía helada</h2>
+                        <p>Mejora tu día con un poderoso impulso de energía sin azúcar elaborado con sabores de frutas
+                            brillantes y té helado.</p>
+                        <a class="boton boton--oscuro" href="#">Ordenar ahora</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== MENÚ ========== -->
+        <section class="menu" id="menu">
+            <div class="contenedor">
+                <h2 class="titulo-seccion">Menú</h2>
+
+                <div class="menu__marco">
+                    <div class="menu__interior">
+
+                        <div class="menu__columna">
+                            <h3 class="menu__encabezado">Para Tomar</h3>
+
+                            <article class="plato">
+                                <div class="plato__cabecera">
+                                    <h4>Lorem, ipsum dolor sit amet</h4>
+                                    <span>$10</span>
+                                </div>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt, unde a saepe vitae
+                                    nostrum voluptas!</p>
+                            </article>
+
+                            <article class="plato">
+                                <div class="plato__cabecera">
+                                    <h4>Lorem, ipsum dolor sit amet</h4>
+                                    <span>$10</span>
+                                </div>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt, unde a saepe vitae
+                                    nostrum voluptas!</p>
+                            </article>
+
+                            <article class="plato">
+                                <div class="plato__cabecera">
+                                    <h4>Lorem, ipsum dolor sit amet</h4>
+                                    <span>$10</span>
+                                </div>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt, unde a saepe vitae
+                                    nostrum voluptas!</p>
+                            </article>
+
+                            <article class="plato">
+                                <div class="plato__cabecera">
+                                    <h4>Lorem, ipsum dolor sit amet</h4>
+                                    <span>$10</span>
+                                </div>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt, unde a saepe vitae
+                                    nostrum voluptas!</p>
+                            </article>
+                        </div>
+
+                        <div class="menu__columna">
+                            <h3 class="menu__encabezado">Para Comer</h3>
+
+                            <article class="plato">
+                                <div class="plato__cabecera">
+                                    <h4>Lorem, ipsum dolor sit amet</h4>
+                                    <span>$10</span>
+                                </div>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt, unde a saepe vitae
+                                    nostrum voluptas!</p>
+                            </article>
+
+                            <article class="plato">
+                                <div class="plato__cabecera">
+                                    <h4>Lorem, ipsum dolor sit amet</h4>
+                                    <span>$10</span>
+                                </div>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt, unde a saepe vitae
+                                    nostrum voluptas!</p>
+                            </article>
+
+                            <article class="plato">
+                                <div class="plato__cabecera">
+                                    <h4>Lorem, ipsum dolor sit amet</h4>
+                                    <span>$10</span>
+                                </div>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt, unde a saepe vitae
+                                    nostrum voluptas!</p>
+                            </article>
+
+                            <article class="plato">
+                                <div class="plato__cabecera">
+                                    <h4>Lorem, ipsum dolor sit amet</h4>
+                                    <span>$10</span>
+                                </div>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt, unde a saepe vitae
+                                    nostrum voluptas!</p>
+                            </article>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== GALERÍA ========== -->
+        <section class="galeria" id="galeria" aria-label="Galería de fotos">
+            <img src="images/2.jpg" alt="Barra de la cafetería con estanterías y pizarra">
+            <img src="images/4.jpg" alt="Interior de la cafetería con clientes">
+            <img src="images/5.jpg" alt="Latte art junto a una planta">
+            <img src="images/7.jpg" alt="Cafetera de filtro y hervidor">
+            <img src="images/pro1.jpg" alt="Taza blanca de café con nata">
+            <img src="images/pro2.jpg" alt="Taza azul de café con galleta">
+            <img src="images/pro3.jpg" alt="Café con latte art">
+            <img src="images/pro4.jpg" alt="Rosca de canela glaseada">
+        </section>
+
+        <!-- ========== UBICACIÓN ========== -->
+        <section class="ubicacion" id="ubicacion">
+            <div class="contenedor">
+                <h2 class="titulo-seccion">Ubicación</h2>
+
+                <div class="ubicacion__datos">
+                    <div>
+                        <h3>Dirección</h3>
+                        <p>Calle Falsa 123, Ciudad, País</p>
+                        <p>Teléfono: <a href="tel:+1234567890">(123) 456 - 7890</a></p>
+                        <p>Email: <a href="mailto:contacto@cafeteria.com">contacto@cafeteria.com</a></p>
+                    </div>
+                    <div>
+                        <h3>Horarios</h3>
+                        <ul>
+                            <li>Lunes - Viernes: 8:00 AM - 10:00 PM</li>
+                            <li>Sábado: 9:00 AM - 11:00 PM</li>
+                            <li>Domingo: 10:00 AM - 9:00 PM</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mapa: en Google Maps → Compartir → Insertar un mapa → copia la URL del src -->
+            <iframe class="ubicacion__mapa" src="PEGA_AQUI_LA_URL_DE_EMBED_DE_GOOGLE_MAPS"
+                title="Mapa de la ubicación de la cafetería" loading="lazy"></iframe>
+        </section>
+
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="pie">
+        <div class="pie__contenido">
+
+            <div class="pie__marca">
+                <span class="logo__nombre">Café 2DAW</span>
+                <span class="logo__lema">LA CAFETERÍA</span>
+                <ul class="redes">
+                    <li><a href="#" aria-label="Facebook"><img src="img/icono-facebook.svg" alt=""></a></li>
+                    <li><a href="#" aria-label="Instagram"><img src="img/icono-instagram.svg" alt=""></a></li>
+                    <li><a href="#" aria-label="TikTok"><img src="img/icono-tiktok.svg" alt=""></a></li>
+                    <li><a href="#" aria-label="YouTube"><img src="img/icono-youtube.svg" alt=""></a></li>
+                    <li><a href="#" aria-label="Pinterest"><img src="img/icono-pinterest.svg" alt=""></a></li>
+                    <li><a href="#" aria-label="Twitter"><img src="img/icono-twitter.svg" alt=""></a></li>
+                </ul>
+            </div>
+
+            <div class="pie__columna">
+                <h3>Sobre nosotros</h3>
+                <ul>
+                    <li><a href="#">Nuestro café</a></li>
+                    <li><a href="#">Historias y blogs</a></li>
+                    <li><a href="#">Servicio al cliente</a></li>
+                    <li><a href="#">Contáctanos</a></li>
+                </ul>
+            </div>
+
+            <div class="pie__columna">
+                <h3>Avisos legales</h3>
+                <ul>
+                    <li><a href="#">Aviso de privacidad</a></li>
+                    <li><a href="#">Condiciones de uso</a></li>
+                    <li><a href="#">Accesibilidad</a></li>
+                    <li><a href="#">Cookies</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <p class="pie__copy">© 2026 Cafetería de café 2 DAW</p>
+    </footer>
+
+</body>
+
+</html>

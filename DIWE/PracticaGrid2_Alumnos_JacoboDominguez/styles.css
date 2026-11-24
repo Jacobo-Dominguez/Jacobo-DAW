@@ -1,0 +1,419 @@
+/* ===== 1. VARIABLES Y RESET ===== */
+:root {
+    --marron: #3d2a22;
+    --naranja: #e08c27;
+    --dorado: #c99a52;
+    --fuente-titulos: 'Pacifico', cursive;
+    --fuente-texto: 'Nunito', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--fuente-texto);
+    color: #1f1410;
+    line-height: 1.5;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* Columna central reutilizable */
+.contenedor {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* ===== 2. COMPONENTES REUTILIZABLES ===== */
+.titulo-seccion {
+    font-family: var(--fuente-titulos);
+    font-weight: 400;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.boton {
+    display: inline-block;
+    background-color: var(--naranja);
+    color: var(--marron);
+    border: none;
+    border-radius: 6px;
+    padding: 0.7rem 1.6rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boton--oscuro {
+    background-color: var(--marron);
+    color: #fff;
+}
+
+.logo {
+    text-decoration: none;
+}
+
+.logo__nombre {
+    display: block;
+    font-family: var(--fuente-titulos);
+    font-size: 2rem;
+    color: var(--naranja);
+}
+
+.logo__lema {
+    display: block;
+    font-size: 1.4rem;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+/* ===== 3. CABECERA + HERO (Flexbox en columna) ===== */
+.cabecera {
+    background: url('img/hero-cafeteria.jpg') center / cover no-repeat;
+    min-height: 760px;
+    display: flex;
+    flex-direction: column;
+}
+
+.cabecera__marca {
+    text-align: center;
+    padding: 1rem 0;
+}
+
+.menu-principal {
+    background-color: rgba(61, 42, 34, 0.85);
+    padding: 1.1rem 0;
+}
+
+.menu-principal ul {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    list-style: none;
+}
+
+.menu-principal a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* El hero ocupa el espacio que queda y centra la tarjeta en vertical */
+.hero {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.hero__tarjeta {
+    width: 360px;
+    background-color: rgba(61, 42, 34, 0.75);
+    color: #fff;
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+}
+
+.hero__sobretitulo {
+    color: var(--naranja);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.hero__titulo {
+    font-weight: 300;
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+}
+
+.hero__texto {
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ===== 4. LOS MÁS VENDIDOS (Grid 2x2) ===== */
+.vendidos {
+    background:
+        linear-gradient(rgba(201, 154, 82, 0.9), rgba(201, 154, 82, 0.9)),
+        url('images/bg-img1.jpg') center / cover;
+    padding: 4rem 0;
+}
+
+.vendidos__rejilla {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.tarjeta {
+    background-color: rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    padding: 1.2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.tarjeta__titulo {
+    font-size: 1.1rem;
+}
+
+.tarjeta__img {
+    width: 70%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.tarjeta__texto {
+    font-size: 0.8rem;
+}
+
+/* ===== 5. ENERGÍA HELADA (Flexbox) ===== */
+.promo {
+    background:
+        linear-gradient(rgba(30, 20, 14, 0.92), rgba(30, 20, 14, 0.92)),
+        url('images/bg-img2.jpg') center / cover;
+    padding: 4rem 0;
+}
+
+.promo__caja {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, #4a2c1d, #d08a2a);
+}
+
+.promo__img {
+    width: 50%;
+}
+
+.promo__texto {
+    flex: 1;
+    text-align: center;
+    color: #fff;
+    padding: 2rem 1.5rem;
+}
+
+.promo__titulo {
+    font-family: var(--fuente-titulos);
+    font-weight: 400;
+    font-size: 1.6rem;
+    color: var(--marron);
+    margin-bottom: 1rem;
+}
+
+.promo__texto p {
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ===== 6. MENÚ (Grid 2 columnas + marco doble) ===== */
+.menu {
+    background-color: var(--naranja);
+    padding: 4rem 0;
+}
+
+.menu__marco {
+    border: 1px solid var(--marron);
+    padding: 6px;
+}
+
+.menu__interior {
+    border: 2px solid var(--marron);
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+}
+
+.menu__encabezado {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.plato {
+    padding-bottom: 0.8rem;
+    margin-bottom: 1rem;
+    border-bottom: 3px dotted var(--marron);
+}
+
+.plato__cabecera {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+}
+
+.plato__cabecera h4 {
+    font-size: 0.95rem;
+}
+
+.plato p {
+    font-size: 0.8rem;
+}
+
+/* ===== 7. GALERÍA (Grid 4x2) ===== */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.galeria img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    filter: brightness(0.55);
+}
+
+/* ===== 8. UBICACIÓN (Grid 2 columnas) ===== */
+.ubicacion {
+    padding-top: 4rem;
+}
+
+.ubicacion__datos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+}
+
+.ubicacion__datos h3 {
+    margin-bottom: 0.8rem;
+}
+
+.ubicacion__datos p,
+.ubicacion__datos li {
+    font-size: 0.85rem;
+}
+
+.ubicacion__datos ul {
+    padding-left: 1rem;
+}
+
+.ubicacion__mapa {
+    display: block;
+    width: 100%;
+    height: 350px;
+    border: 0;
+}
+
+/* ===== 9. FOOTER (Flexbox) ===== */
+.pie {
+    background-color: var(--marron);
+    color: #fff;
+    padding: 3rem 1rem 1.5rem;
+}
+
+.pie__contenido {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 3rem;
+}
+
+.pie__marca {
+    text-align: center;
+}
+
+.pie__marca .logo__nombre {
+    font-size: 1.6rem;
+}
+
+.pie__marca .logo__lema {
+    font-size: 1.1rem;
+}
+
+.redes {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    list-style: none;
+}
+
+.redes a {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--naranja);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.redes img {
+    width: 16px;
+}
+
+.pie__columna h3 {
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+}
+
+.pie__columna ul {
+    list-style: none;
+}
+
+.pie__columna a {
+    color: #e8d9cf;
+    text-decoration: none;
+    font-size: 0.8rem;
+    line-height: 2;
+}
+
+.pie__copy {
+    text-align: center;
+    color: #9a8a80;
+    font-size: 0.75rem;
+    margin-top: 2rem;
+}
+
+/* ===== 10. RESPONSIVE (OPCIONAL: tu imagen solo es de escritorio) ===== */
+@media (max-width: 768px) {
+    .hero__tarjeta {
+        width: 100%;
+    }
+
+    .menu-principal ul {
+        flex-wrap: wrap;
+    }
+
+    .vendidos__rejilla,
+    .menu__interior,
+    .ubicacion__datos {
+        grid-template-columns: 1fr;
+    }
+
+    .promo__caja {
+        flex-direction: column;
+    }
+
+    .promo__img {
+        width: 80%;
+    }
+
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pie__contenido {
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+    }
+}
