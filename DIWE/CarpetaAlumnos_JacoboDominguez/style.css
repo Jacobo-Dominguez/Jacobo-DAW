@@ -1,0 +1,150 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --claro: #cfb490;
+    --amarillo: #df902a;
+    --marron: #311c19;
+}
+
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+
+.contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* BOTONES */
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--marron);
+    font-weight: 700;
+    gap: 10px;
+    padding: 15px 15px;
+    border-radius: 4px;
+    font-size: 15px;
+
+}
+
+.boton--amarillo {
+    background-color: var(--amarillo);
+}
+
+.boton--marron {
+    background-color: var(--marron);
+}
+
+/* CABECERA */
+
+.cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 65px;
+    margin-top: 37px;
+    position: relative;
+}
+
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+/* HERO */
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 500px;
+    height: 300px;
+    padding: 0 27px 0 46px;
+    border-radius: 20px;
+    background-color: var(--marron);
+}
+
+.hero__contenido {
+    max-width: 560px;
+    padding-top: 45px;
+}
+
+.hero__subtitulo {
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1.35;
+    margin-bottom: 38px;
+    color: var(--amarillo);
+}
+
+.hero__titulo {
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 1.35;
+    margin-bottom: 38px;
+    color: white;
+}
+
+
+.hero__texto {
+    font-size: 17px;
+    line-height: 16px;
+    margin-bottom: 38px;
+    color: white;
+}
+
+/* SECCIONES */
+
+.seccion__titulo {
+    margin: 20px 0 40px;
+    font-size: 38px;
+    font-weight: 300;
+    text-align: center;
+}
+
+/* VENDIDOS */
+
+.masvendidos {
+    display: grid;
+    column-gap: 19px;
+    background-image: url(images/bg-img1.jpg);
+}
+
+.vendidos {
+    background-image: url(images/bg-img1.jpg);
+}
+
+.tarjeta {
+    display: flex;
+    align-items: center;
+    width: 300px;
+    height: 400px;
+    gap: 32px;
+    margin: auto;
+    padding: 20px 40px;
+    border-radius: 4px;
+    background-color: var(--claro);
+}
