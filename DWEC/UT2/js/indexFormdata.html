@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FormData</title>
+    <style>
+        .container {
+            width: 100%;
+            height: 250px;
+            border: 1px solid black;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <p>Formulario para usar FormData: </p>
+        <form name="nFormulario1" id="idFormulario" method="post" action="https://formsubmit.co/jdommorb@g.educaand.com"
+            class="cFormulario">
+            <label for="idNombre">Tu nombre:</label>
+            <input name="nombre" type="text" id="idNombre" placeholder="escribe tu nombre" value="Santiago de los Mares"
+                required>
+            <br><br>
+
+            <label for="idEdad">Tu edad:</label>
+            <input name="edad" type="number" id="idEdad" min=0 max=100 placeholder="escribe tu edad" required>
+            <br><br>
+
+            <label for="idEmail">Tu email:</label>
+            <input name="email" type="email" id="idEmail" placeholder="usuario@midominio.es" required>
+            <br><br>
+
+
+            <input type="submit" id="idBtnEnviar" value="click para enviar1">
+        </form>
+
+    </div>
+    <!-- Probar esta línea de aquí abajo: no funciona xq está fuera del formulario -->
+    <input type="submit" id="idBtnEnviar" value="click para enviar2">
+
+    <script src="./js/15.formData.js"></script>
+</body>
+
+</html>
