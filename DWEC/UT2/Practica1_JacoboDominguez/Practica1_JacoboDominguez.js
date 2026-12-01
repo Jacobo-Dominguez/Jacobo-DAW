@@ -29,6 +29,7 @@
             let button = document.createElement("button");
             button.textContent = "rgb(" + Math.floor(Math.random() * 256) + ", " + Math.floor(Math.random() * 256) + ", " + Math.floor(Math.random() * 256) + ")";
             button.style.backgroundColor = button.textContent;
+            button.classList.add("generated-button");
             button.addEventListener("click", () => {
                 document.body.style.backgroundColor = button.textContent;
             });
@@ -37,7 +38,9 @@
     });
 
     reset.addEventListener("click", () => {
-        window.location.reload();
+        const botonesCreados = document.querySelectorAll(".generated-button");
+        botonesCreados.forEach((boton) => boton.remove());
+        document.body.style.backgroundColor = "rgb(" + Math.floor(Math.random() * 256) + ", " + Math.floor(Math.random() * 256) + ", " + Math.floor(Math.random() * 256) + ")";
     });
 
 
