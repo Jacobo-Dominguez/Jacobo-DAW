@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festival de Cine Fotograma 26</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styleReal.css">
+</head>
+
+<body>
+
+    <!-- ========== BARRA SUPERIOR ========== -->
+    <div class="topbar">
+        <div class="topbar__inner">
+            <p class="topbar__fecha">13 — 16 nov 2026 · VALDELUMBRE</p>
+            <p class="topbar__estado"><span class="punto"></span>TAQUILLA ABIERTA HASTA LAS 21:00</p>
+            <ul class="topbar__idiomas">
+                <li class="activo">ES</li>
+                <li>VAL</li>
+                <li>EN</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ========== CABECERA ========== -->
+    <header class="cabecera">
+        <div class="cabecera__inner">
+            <a href="#" class="logo">
+                <span class="logo__icono">26</span>
+                <span class="logo__texto">
+                    <strong>FOTOGRAMA</strong>
+                    <small>FESTIVAL DE CINE · XIV EDICIÓN</small>
+                </span>
+            </a>
+
+            <nav class="nav" aria-label="Principal">
+                <ul class="nav__lista">
+                    <li>
+                        <a href="#programacion" class="nav__enlace">
+                            <span class="nav__titulo">Programa <img src="public/arrow.svg" alt="" width="24"
+                                    height="24"></span>
+                            <small>4 días · 3 salas</small>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#peliculas" class="nav__enlace">
+                            <span class="nav__titulo">Películas <img src="public/arrow.svg" alt="" width="24"
+                                    height="24"></span>
+                            <small>41 títulos</small>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#sedes" class="nav__enlace">
+                            <span class="nav__titulo">Sedes <img src="public/arrow.svg" alt="" width="24"
+                                    height="24"></span>
+                            <small>Casco antiguo</small>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav__enlace">
+                            <span class="nav__titulo">Prensa</span>
+                            <small>Acreditaciones</small>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <a href="#entradas" class="boton-entradas">
+                <strong>Entradas</strong>
+                <small>desde 3 €</small>
+            </a>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- ========== HERO ========== -->
+        <section class="hero">
+            <p class="hero__fecha">13 — 16 NOVIEMBRE 2026 · VALDELUMBRE</p>
+            <span class="hero__edicion">XIV edición</span>
+            <h1 class="hero__titulo">FESTIVAL DEL CINE<br>FOTOGRAMA</h1>
+            <p class="hero__texto">Cuatro días, tres salas y 41 películas. La programación del viernes 14, abajo.</p>
+            <a href="#programacion" class="boton">Ver programación</a>
+        </section>
+
+        <!-- ========== PROGRAMACIÓN + ENTRADAS ========== -->
+        <div class="principal">
+
+            <section id="programacion" class="programacion">
+                <p class="etiqueta">VIERNES 14 DE NOVIEMBRE</p>
+                <h2 class="titulo-seccion">PROGRAMACIÓN POR SALAS</h2>
+
+                <div class="tabla-scroll">
+                    <!-- Parrilla: 1 fila de cabecera + 8 filas de 30 min (16:00 a 20:00) -->
+                    <div class="parrilla">
+                        <!-- Cabecera -->
+                        <h3 class="parrilla__sala sala-1">SALA MAYOR</h3>
+                        <h3 class="parrilla__sala sala-2">SALA LUMIÈRE</h3>
+                        <h3 class="parrilla__sala sala-3">SALA VARDA</h3>
+
+                        <!-- Franjas horarias (fondo alterno) -->
+                        <div class="franja franja--gris franja-17"></div>
+                        <div class="franja franja--gris franja-19"></div>
+                        <span class="hora hora-16">16:00</span>
+                        <span class="hora hora-17">17:00</span>
+                        <span class="hora hora-18">18:00</span>
+                        <span class="hora hora-19">19:00</span>
+
+                        <!-- Sesiones -->
+                        <article class="sesion sesion--oficial s-costa">
+                            <h4>La costa sin faro</h4>
+                            <p>16:00 · 90 min</p>
+                        </article>
+                        <article class="sesion sesion--oficial s-anos">
+                            <h4>Los años de la sal</h4>
+                            <p>18:00 · 120 min · VOSE</p>
+                        </article>
+                        <article class="sesion sesion--corto s-cortos">
+                            <h4>Cortos de escuela I</h4>
+                            <p>16:30 · 60 min</p>
+                        </article>
+                        <article class="sesion sesion--doc s-oficio">
+                            <h4>El oficio de mirar</h4>
+                            <p>17:30 · 90 min</p>
+                        </article>
+                        <article class="sesion sesion--actividad s-coloquio">
+                            <h4>Coloquio con la directora</h4>
+                        </article>
+                        <article class="sesion sesion--actividad s-taller">
+                            <h4>Taller: el plano secuencia</h4>
+                            <p>16:00 · 120 min · Inscripción previa</p>
+                        </article>
+                        <article class="sesion sesion--doc s-hilos">
+                            <h4>Retrospectiva: Hilos</h4>
+                            <p>18:30 · 90 min</p>
+                        </article>
+                    </div>
+                </div>
+
+                <ul class="leyenda">
+                    <li><span class="leyenda__color c-oficial"></span>Sección oficial</li>
+                    <li><span class="leyenda__color c-doc"></span>Documental</li>
+                    <li><span class="leyenda__color c-corto"></span>Cortometrajes</li>
+                    <li><span class="leyenda__color c-actividad"></span>Actividades</li>
+                </ul>
+            </section>
+
+            <aside id="entradas" class="entradas">
+                <p class="etiqueta">TAQUILLA</p>
+                <h2 class="titulo-seccion titulo-seccion--pequeno">ENTRADAS</h2>
+                <ul class="precios">
+                    <li><span>Sesión general</span><strong>6 €</strong></li>
+                    <li><span>Estudiantes y +65</span><strong>4 €</strong></li>
+                    <li><span>Sesión golfa</span><strong>3 €</strong></li>
+                    <li><span>Talleres</span><strong>Gratis</strong></li>
+                </ul>
+                <div class="abono">
+                    <div class="abono__cabecera">
+                        <h3>ABONO FESTIVAL</h3>
+                        <p class="abono__precio">35 €</p>
+                    </div>
+                    <p>Acceso a las 41 sesiones, con reserva de butaca hasta una hora antes.</p>
+                </div>
+            </aside>
+
+        </div>
+
+        <!-- ========== PELÍCULAS ========== -->
+        <section id="peliculas" class="peliculas">
+            <p class="etiqueta">SECCIÓN OFICIAL</p>
+            <h2 class="titulo-seccion">LAS PELÍCULAS</h2>
+
+            <div class="peliculas__grid">
+                <article class="peli peli--anos">
+                    <h3>LOS AÑOS DE LA SAL</h3>
+                    <p>Irene Coll · 2026</p>
+                </article>
+                <article class="peli peli--costa">
+                    <h3>LA COSTA<br>SIN FARO</h3>
+                    <p>Tomás Ibarra · 2025</p>
+                </article>
+                <article class="peli peli--invierno">
+                    <h3>EL INVIERNO<br>DE CLARA</h3>
+                    <p>Nadia Ferrer · 2026</p>
+                </article>
+                <article class="peli peli--hilos">
+                    <h3>HILOS</h3>
+                    <p>Marta Ruiz · 2019</p>
+                </article>
+                <article class="peli peli--oficio">
+                    <h3>EL OFICIO<br>DE MIRAR</h3>
+                    <p>Pau Serra · 2026</p>
+                </article>
+                <article class="peli peli--medianoche">
+                    <h3>MEDIANOCHE<br>EN ALMODÍ</h3>
+                    <p>Leo Gascón · 2026</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========== SEDES ========== -->
+        <section id="sedes" class="sedes">
+            <p class="etiqueta">DÓNDE</p>
+            <h2 class="titulo-seccion">LAS TRES SEDES</h2>
+
+            <div class="sedes__grid">
+                <article class="sede">
+                    <h3>TEATRO PRINCIPAL</h3>
+                    <p class="sede__direccion">Plaza Mayor, 4</p>
+                    <p class="sede__texto">Acoge la Sala Mayor, con pantalla de 14 metros y proyección en 35 mm y
+                        digital.</p>
+                    <div class="sede__datos"><span>AFORO 620</span><span>ACCESIBLE</span></div>
+                </article>
+                <article class="sede">
+                    <h3>CINES LUMIÈRE</h3>
+                    <p class="sede__direccion">Calle del Carmen, 18 (junto a la estación de autobuses)</p>
+                    <p class="sede__texto">Sala de 1956 restaurada. Aquí se proyectan los documentales, los
+                        cortometrajes y la sesión golfa de cada noche.</p>
+                    <div class="sede__datos"><span>AFORO 240</span><span>ACCESIBLE</span></div>
+                </article>
+                <article class="sede">
+                    <h3>CASA VARDA</h3>
+                    <p class="sede__direccion">Ronda Sur, 2</p>
+                    <p class="sede__texto">Centro cultural con talleres y la retrospectiva.</p>
+                    <div class="sede__datos"><span>AFORO 90</span><span>PLANTA BAJA</span></div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========== PIE ========== -->
+    <footer class="pie">
+        <div class="pie__inner">
+            <div class="pie__marca">
+                <p class="pie__logo">FOTOGRAMA<span>26</span></p>
+                <p>Festival ficticio creado para el examen de CSS Grid del módulo de Diseño de Interfaces Web.</p>
+            </div>
+            <div>
+                <p class="pie__etiqueta">TAQUILLA</p>
+                <p>Teatro Principal, de 11:00 a 21:00</p>
+            </div>
+            <div>
+                <p class="pie__etiqueta">CONTACTO</p>
+                <p>info@fotograma.example</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

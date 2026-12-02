@@ -1,0 +1,754 @@
+/* =========================================================
+   FESTIVAL FOTOGRAMA 26 - Hoja de estilos
+   Maquetación solo con CSS Grid y Flexbox
+   ========================================================= */
+
+/* ---------- 1. VARIABLES Y RESET ---------- */
+:root {
+    --tinta: #131417;
+    --crema: #f4efe4;
+    --oro: #e8b53b;
+    --verde: #0f6b5a;
+    --fondo: #eceeea;
+    --blanco: #ffffff;
+    --gris: #6b6f73;
+    --borde: #dcdfdb;
+
+    --fuente-titulos: "Big Shoulders Display", "Arial Narrow", sans-serif;
+    --fuente-texto: "Instrument Sans", Arial, sans-serif;
+    --fuente-mono: "Space Mono", "Courier New", monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--fuente-texto);
+    background: var(--fondo);
+    color: var(--tinta);
+    line-height: 1.5;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Contenedor central que reutilizan varias zonas */
+.contenedor {
+    width: min(1220px, 100% - 40px);
+    margin-inline: auto;
+    padding-block: 48px 72px;
+}
+
+/* ---------- 2. TEXTOS REUTILIZABLES ---------- */
+.etiqueta {
+    font-family: var(--fuente-mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--verde);
+}
+
+.titulo-seccion {
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: 52px;
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.titulo-seccion--pequeno {
+    font-size: 40px;
+}
+
+.boton {
+    display: inline-block;
+    background: var(--oro);
+    color: var(--tinta);
+    font-weight: 600;
+    padding: 12px 20px;
+    border-radius: 999px;
+}
+
+/* ---------- 3. BARRA SUPERIOR (Grid de 3 columnas) ---------- */
+.topbar {
+    background: var(--tinta);
+    color: var(--crema);
+    font-family: var(--fuente-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    border-top: 3px dashed #555;
+    border-bottom: 3px dashed #555;
+}
+
+.topbar__inner {
+    width: min(1220px, 100% - 40px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    /* izquierda | centro | derecha */
+    align-items: center;
+    padding-block: 6px;
+}
+
+.topbar__fecha {
+    color: var(--oro);
+}
+
+.topbar__estado {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.punto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2bd48d;
+}
+
+.topbar__idiomas {
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+    color: #8d9094;
+}
+
+.topbar__idiomas .activo {
+    color: var(--crema);
+    text-decoration: underline;
+}
+
+/* ---------- 4. CABECERA (Grid: logo | nav | botón) ---------- */
+.cabecera {
+    background: var(--blanco);
+    border-bottom: 1px solid var(--borde);
+}
+
+.cabecera__inner {
+    width: min(1220px, 100% - 40px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding-block: 14px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo__icono {
+    width: 52px;
+    height: 52px;
+    background-color: var(--oro);
+    border-radius: 10px;
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: 30px;
+    display: grid;
+    place-items: center;
+}
+
+.logo__texto {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.logo__texto strong {
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: 28px;
+}
+
+.logo__texto small {
+    font-family: var(--fuente-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--gris);
+}
+
+.nav__lista {
+    display: flex;
+    gap: 32px;
+}
+
+.nav__enlace {
+    display: flex;
+    flex-direction: column;
+}
+
+.nav__titulo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.nav__titulo img {
+    width: 18px;
+    height: 18px;
+    opacity: 0.7;
+}
+
+.nav__enlace small {
+    font-family: var(--fuente-mono);
+    font-size: 11px;
+    color: var(--gris);
+}
+
+.boton-entradas {
+    justify-self: end;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--verde);
+    color: var(--blanco);
+    padding: 8px 24px;
+    border-radius: 999px;
+    line-height: 1.2;
+}
+
+.boton-entradas small {
+    font-family: var(--fuente-mono);
+    font-size: 11px;
+    opacity: 0.85;
+}
+
+/* ---------- 5. HERO ---------- */
+.hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 100% 0%, rgba(232, 181, 59, 0.45), transparent 55%),
+        var(--tinta);
+    color: var(--crema);
+    border-radius: 24px;
+    padding: 48px;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.hero {
+    position: relative;
+    z-index: 1;
+}
+
+.hero__fecha {
+    font-family: var(--fuente-mono);
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    color: var(--oro);
+}
+
+.hero__edicion {
+    position: absolute;
+    top: 48px;
+    right: 48px;
+    font-family: var(--fuente-mono);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    border: 1px solid rgba(244, 239, 228, 0.4);
+    border-radius: 999px;
+    padding: 4px 14px;
+}
+
+.hero__titulo {
+    font-family: var(--fuente-titulos);
+    font-weight: 900;
+    font-size: clamp(64px, 10vw, 120px);
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+    margin-top: 56px;
+}
+
+.hero__texto {
+    max-width: 440px;
+    margin-block: 24px 28px;
+    font-size: 18px;
+    opacity: 0.85;
+}
+
+/* ---------- 6. BLOQUE PRINCIPAL  ---------- */
+.principal {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 32px;
+    align-items: start;
+    margin-top: 36px;
+}
+
+/* ---------- 7. PARRILLA DE PROGRAMACIÓN ---------- */
+.tabla-scroll {
+    overflow-x: auto;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+}
+
+
+.parrilla {
+    display: grid;
+    grid-template-columns: 70px repeat(3, 1fr);
+    grid-template-rows: 48px repeat(8, 40px);
+    min-width: 640px;
+    position: relative;
+}
+
+.parrilla__sala {
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: 20px;
+    padding: 14px 0 0 14px;
+    border-bottom: 1px solid var(--borde);
+    grid-row: 1;
+}
+
+.sala-1 {
+    grid-column: 2;
+}
+
+.sala-2 {
+    grid-column: 3;
+}
+
+.sala-3 {
+    grid-column: 4;
+}
+
+/* Franjas grises alternas */
+.franja {
+    grid-column: 1 / -1;
+    background: #e3e7e3;
+}
+
+.franja-17 {
+    grid-row: 4 / 6;
+}
+
+.franja-19 {
+    grid-row: 8 / 10;
+}
+
+.hora {
+    grid-column: 1;
+    padding: 6px 0 0 10px;
+    font-family: var(--fuente-mono);
+    font-size: 12px;
+    color: var(--gris);
+}
+
+.hora-16 {
+    grid-row: 2 / 4;
+}
+
+.hora-17 {
+    grid-row: 4 / 6;
+}
+
+.hora-18 {
+    grid-row: 6 / 8;
+}
+
+.hora-19 {
+    grid-row: 8 / 10;
+}
+
+/* Sesiones */
+.sesion {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border-left: 3px solid;
+    margin-right: 2px;
+    overflow: hidden;
+}
+
+.sesion h4 {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.sesion p {
+    font-family: var(--fuente-mono);
+    font-size: 11px;
+    color: var(--gris);
+    line-height: 1.3;
+}
+
+.sesion--oficial {
+    background: #dfe9e6;
+    border-color: var(--verde);
+}
+
+.sesion--doc {
+    background: #f5eddc;
+    border-color: #c88a0a;
+}
+
+.sesion--corto {
+    background: #eddfe0;
+    border-color: #8c2f3d;
+}
+
+.sesion--actividad {
+    background: var(--blanco);
+    border: 1px dashed #b5b8b5;
+    border-left: 3px dashed #444;
+}
+
+/* Colocación: grid-column = sala, grid-row = franja horaria */
+.s-costa {
+    grid-column: 2;
+    grid-row: 2 / 5;
+}
+
+.s-anos {
+    grid-column: 2;
+    grid-row: 6 / 10;
+}
+
+.s-cortos {
+    grid-column: 3;
+    grid-row: 3 / 5;
+}
+
+.s-oficio {
+    grid-column: 3;
+    grid-row: 5 / 8;
+}
+
+.s-coloquio {
+    grid-column: 3;
+    grid-row: 9 / 10;
+}
+
+.s-taller {
+    grid-column: 4;
+    grid-row: 2 / 6;
+}
+
+.s-hilos {
+    grid-column: 4;
+    grid-row: 7 / 10;
+}
+
+/* Leyenda */
+.leyenda {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--gris);
+}
+
+.leyenda li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.leyenda__color {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.c-oficial {
+    background: var(--verde);
+}
+
+.c-doc {
+    background: #c88a0a;
+}
+
+.c-corto {
+    background: #8c2f3d;
+}
+
+.c-actividad {
+    background: #555;
+}
+
+/* ---------- 8. ENTRADAS ---------- */
+.entradas {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.precios li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--borde);
+    font-size: 15px;
+}
+
+.precios strong {
+    font-family: var(--fuente-mono);
+    font-weight: 700;
+}
+
+.abono {
+    margin-top: 16px;
+    background: var(--tinta);
+    color: var(--crema);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.abono__cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.abono h3 {
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: 22px;
+}
+
+.abono__precio {
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: 38px;
+    color: var(--oro);
+}
+
+.abono>p {
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+/* ---------- 9. PELÍCULAS ---------- */
+.peliculas {
+    margin-top: 56px;
+}
+
+.peliculas__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(2, 215px);
+    gap: 15px;
+}
+
+.peli {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    padding: 18px;
+    color: var(--crema);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+/* Círculo decorativo arriba a la derecha */
+.peli::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: var(--d, 70px);
+    height: var(--d, 70px);
+    border-radius: 50%;
+    background: var(--circulo);
+}
+
+/* Línea fina sobre el título */
+.peli h3 {
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: 24px;
+    line-height: 1;
+    padding-top: 12px;
+    border-top: 1px solid var(--linea, rgba(255, 255, 255, 0.3));
+}
+
+.peli p {
+    font-family: var(--fuente-mono);
+    font-size: 11px;
+    opacity: 0.8;
+    margin-top: 6px;
+}
+
+.peli--anos {
+    grid-column: 1 / 4;
+    grid-row: 1 / 3;
+    background: linear-gradient(180deg, #107060, #0c4a40);
+    --circulo: #e8b53b;
+    --d: 210px;
+    --linea: #e8b53b;
+}
+
+.peli--anos::before {
+    top: 18px;
+    right: 40px;
+}
+
+.peli--anos h3 {
+    font-size: 54px;
+}
+
+.peli--costa {
+    grid-column: 4 / 5;
+    grid-row: 1 / 3;
+    background: linear-gradient(180deg, #2c2f73, #1b1c4b);
+    --circulo: #9aa0ff;
+    --d: 70px;
+    --linea: #9aa0ff;
+}
+
+.peli--invierno {
+    grid-column: 5 / 7;
+    grid-row: 1;
+    background: linear-gradient(160deg, #702a40, #4f1d2d);
+    --circulo: #f0a07f;
+    --d: 94px;
+    --linea: #f0a07f;
+}
+
+.peli--invierno::before {
+    right: 32px;
+}
+
+.peli--hilos {
+    grid-column: 7;
+    grid-row: 1;
+    background: linear-gradient(160deg, #46433a, #2a2822);
+    --circulo: #cbc3ae;
+    --d: 70px;
+}
+
+.peli--oficio {
+    grid-column: 5;
+    grid-row: 2;
+    background: linear-gradient(160deg, #4a561f, #2f3814);
+    --circulo: #d6d672;
+    --d: 70px;
+    --linea: #d6d672;
+}
+
+.peli--medianoche {
+    grid-column: 6 / 8;
+    grid-row: 2;
+    background: linear-gradient(160deg, #1c1b17, #121210);
+    --circulo: #e8b53b;
+    --d: 94px;
+    --linea: #e8b53b;
+}
+
+.peli--medianoche::before {
+    right: 32px;
+}
+
+/* ---------- 10. SEDES ---------- */
+.sedes {
+    margin-top: 56px;
+}
+
+.sedes__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.sede {
+    display: flex;
+    flex-direction: column;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.sede h3 {
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: 26px;
+}
+
+.sede__direccion {
+    font-family: var(--fuente-mono);
+    font-size: 12px;
+    color: var(--verde);
+    margin-block: 4px 16px;
+}
+
+.sede__texto {
+    color: var(--gris);
+    font-size: 15px;
+    margin-bottom: 16px;
+}
+
+/* margin-top:auto empuja los datos al fondo, así las 3 tarjetas quedan alineadas */
+.sede__datos {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--borde);
+    font-family: var(--fuente-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+}
+
+/* ---------- 11. PIE ---------- */
+.pie {
+    background: var(--tinta);
+    color: #c9c7c0;
+    padding-block: 56px;
+}
+
+.pie__inner {
+    width: min(1220px, 100% - 40px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 32px;
+}
+
+.pie__logo {
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: 30px;
+    color: var(--crema);
+}
+
+.pie__logo span {
+    color: var(--verde);
+}
+
+.pie__marca p:last-child {
+    max-width: 440px;
+    margin-top: 8px;
+}
+
+.pie__etiqueta {
+    font-family: var(--fuente-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--oro);
+    margin-bottom: 6px;
+}
