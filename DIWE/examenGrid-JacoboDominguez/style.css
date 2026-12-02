@@ -1,0 +1,176 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: 'Nunito', sans-serif;
+}
+
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+
+.contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: rgb(224, 226, 228);
+}
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFF;
+    font-weight: 700;
+    gap: 10px;
+    padding: 15px 15px;
+    border-radius: 4px;
+    font-size: 15px;
+
+}
+
+.btn-verde {
+    background-color: rgb(0, 75, 50);
+    border-radius: 30px;
+}
+
+.btn-amarillo {
+    background-color: rgb(255, 208, 0);
+    color: black;
+    border-radius: 30px;
+}
+
+
+.subtitulo {
+    color: rgb(0, 112, 65);
+    font-size: 16px;
+}
+
+/* CABECERA */
+
+.cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 65px;
+    position: relative;
+    background-color: black;
+    color: white;
+    font-size: 16px;
+}
+
+.fecha_cabecera {
+    color: rgb(255, 208, 0);
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.lenguajes {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: underline;
+}
+
+/* NAVBAR */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100px;
+    background-color: rgb(255, 255, 255);
+    font-size: 16px;
+}
+
+/* HERO */
+
+.hero {
+    background-color: black;
+}
+
+.hero_texto {
+    color: rgb(255, 208, 0);
+    font-size: 16px;
+}
+
+.hero_contenido {
+    color: white;
+    font-size: 46px;
+    margin-left: 46px;
+}
+
+.hero_subtitulo {
+    color: grey;
+    font-size: 16px;
+}
+
+/* PELICULAS */
+
+.peliculas {
+    display: grid;
+    grid-template-columns: repeat(7);
+    grid-template-rows: repeat(2);
+}
+
+.pelicula-verde {
+    background-color: rgb(0, 112, 65);
+    color: #FFF;
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.pelicula-morado {
+    background-color: rgb(65, 0, 170);
+    color: #FFF;
+    grid-column: span 1;
+    grid-row: span 2;
+
+}
+
+.pelicula-rojo {
+    background-color: rgb(141, 13, 45);
+    color: #FFF;
+    grid-column: span 2;
+    grid-row: span 1;
+
+}
+
+.pelicula-pistacho {
+    background-color: rgb(29, 53, 19);
+    color: #FFF;
+    grid-column: span 1;
+    grid-row: span 1;
+}
+
+.pelicula-gris {
+    background-color: rgb(53, 48, 48);
+    color: #FFF;
+    grid-column: span 1;
+    grid-row: span 1;
+}
+
+.pelicula-marron {
+    background-color: rgb(0, 0, 0);
+    color: #FFF;
+    grid-column: span 2;
+    grid-row: span 1;
+}
