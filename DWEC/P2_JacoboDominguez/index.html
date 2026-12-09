@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Práctica 2</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+
+  <div class="contenido-formulario">
+    <form action="https://formsubmit.co/jdommorb@g.educaand.es" method="POST" class="formulario">
+      <div class="divNombre">
+        <label class="colorLabel" for="idNombreApellidos">Nombre y apellidos: </label>
+        <input type="text" name="nombreApellidos" class="nombreApellidos" id="idNombreApellidos" />
+      </div>
+
+      <div class="divCorreo">
+        <label class="colorLabel" for="idCorreo">Email: </label>
+        <input type="text" name="correo" id="idCorreo" class="correo" />
+      </div>
+
+      <div class="divFecha">
+        <label class="colorLabel" for="idFechaNacimiento">Fecha de nacimiento: </label>
+        <input type="date" name="fecha" id="idFechaNacimiento" class="fecha" />
+      </div>
+
+      <div class="divRadio">
+        <label class="colorLabel" for="sexo">Sexo:</label>
+        <div>
+          <input id="idSexoHombre" name="nsexo" value="HOMBRE" type="radio" />
+          <label for="idSexoHombre">Hombre</label>
+        </div>
+        <div>
+          <input id="idSexoMujer" name="nsexo" value="MUJER" type="radio" />
+          <label for="idSexoMujer">Mujer</label>
+        </div>
+        <div>
+          <input id="idSexoOtro" name="nsexo" value="OTRO" type="radio" />
+          <label for="idSexoOtro">Otro</label>
+        </div>
+      </div>
+
+      <div class="divAficiones">
+        <label class="colorLabel">Elige una afición:</label>
+        <div>
+          <input type="checkbox" class="aficiones" name="aficiones" id="idVideojuegos" value="Videojuegos" />
+          <label for="idVideojuegos">Videojuegos</label>
+        </div>
+        <div>
+          <input type="checkbox" class="aficiones" name="aficiones" id="idDeporte" value="Deporte" />
+          <label for="idDeporte">Deporte</label>
+        </div>
+        <div>
+          <input type="checkbox" class="aficiones" name="aficiones" id="idLectura" value="Lectura" />
+          <label for="idLectura">Lectura</label>
+        </div>
+        <div>
+          <input type="checkbox" class="aficiones" name="aficiones" id="idSalir" value="Salir con los amigos" />
+          <label for="idSalir">Salir con los amigos</label>
+        </div>
+        <div>
+          <input type="checkbox" class="aficiones" name="aficiones" id="idOtros" value="Otros" />
+          <label for="idOtros" class="labelOtro">Otros</label>
+        </div>
+      </div>
+
+      <div class="divCiudades">
+        <label class="colorLabel" for="idListaCiudades">Selecciona una ciudad:</label>
+        <div>
+          <select id="idListaCiudades" class="ciudadesLista">
+            <option value="Almería">Almería</option>
+            <option value="Granada">Granada</option>
+            <option value="Jaén">Jaén</option>
+            <option value="Córdoba">Córdoba</option>
+            <option value="Málaga">Málaga</option>
+            <option value="Sevilla">Sevilla</option>
+            <option value="Cádiz">Cádiz</option>
+            <option value="Huelva">Huelva</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="divMensaje">
+        <label class="colorLabel" for="idMensaje">Mensaje: </label>
+        <textarea id="idMensaje" class="textarea" name="mensaje"></textarea>
+      </div>
+
+      <div class="divBoton">
+        <input type="submit" value="Enviar" class="enviar" />
+      </div>
+    </form>
+  </div>
+
+  <script src="./js/P2_JacoboDominguez.js"></script>
+</body>
+
+</html>
