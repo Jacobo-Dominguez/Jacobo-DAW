@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    
+    <style>
+        .row1{
+            background-color: aqua;
+        }    
+
+        .row2{
+            background-color: seagreen;
+        }
+
+        .row3{
+            background-color: violet;
+        }
+
+        .row4{
+            background-color: palevioletred;
+        }
+
+        .columna1{
+            background-color: yellow;
+        }
+        .col-interior{
+            background-color: orange;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container contenedor">
+        <div class="row row1">
+            <div class="col-12 col-md-6 col-lg-4 columna1">
+                Soy la cabecera
+            </div>
+        </div>
+
+        <div class="row row2 seccion-principal">
+            <div class="col cont-principal">
+                Contenido principal
+                <div class="row">
+                    <div class="col col-interior">Primer columna interior</div>
+                    <div class="col col-interior">Segunda columna interior</div>
+                </div>
+            </div>
+
+            <div class="col barra-lateral">
+                Barra lateral
+            </div>
+        </div>
+
+        <div class="row row3 widgets">
+            <div class="col">Primer widget</div>
+            <div class="col">Segundo widget</div>
+            <div class="col">Tercer widget</div>
+        </div>
+
+        <div class="row row4">
+            <div class="col pie-pag">
+                Pie de página
+            </div>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
