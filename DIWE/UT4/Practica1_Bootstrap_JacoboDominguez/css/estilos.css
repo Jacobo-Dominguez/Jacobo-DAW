@@ -1,458 +1,332 @@
-/* ---------- GENERAL ---------- */
 body {
     background-color: #fbf9f5;
     line-height: 1.7;
 }
 
-h2 {
-    font-weight: 700;
-}
-
+h2,
 h3 {
-    font-weight: 700;
-    margin-bottom: 1rem;
+    font-weight: bold;
 }
 
-.titulo-centrado {
-    text-align: center;
-    margin-bottom: 3rem;
-}
-
-html {
-    scroll-padding-top: 90px;
-}
-
-/* ---------- NAVEGACIÓN ---------- */
-.navegacion {
-    position: sticky;
-    top: 0;
-    z-index: 10;
+/* Navegacion */
+#navegacion {
     background-color: #212529;
 }
 
-.navegacion-barra {
+#nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 20px 0;
+    padding: 16px 0;
 }
 
-.navegacion-logo img {
-    display: block;
-    height: 50px;
-    width: auto;
+#nav_logo img {
+    height: 44px;
 }
 
-.navegacion-derecha {
+#nav_derecha {
     display: flex;
-    align-items: center;
+    gap: 18px;
 }
 
-.navegacion-menu {
+#nav_menu {
     display: flex;
-    gap: 26px;
-    margin: 0 17px 0 0;
-    padding: 0;
+    gap: 24px;
     list-style: none;
 }
 
-.navegacion-menu a {
+#nav_menu a {
     color: #fff;
     text-decoration: none;
 }
 
-.navegacion-menu a:hover {
-    color: #f8b547;
-}
-
-.navegacion-redes {
+#nav_redes {
     display: flex;
     gap: 8px;
 }
 
-.icono-social {
+#nav_redes a {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     background-color: #f8b547;
 }
 
-.icono-social img {
-    width: 16px;
-    height: 16px;
+#nav_redes img {
+    width: 15px;
+    height: 15px;
 }
 
-
-/* ---------- HERO ---------- */
-.hero {
-    background-color: #111;
+/* Hero */
+#hero {
     background-image: url("../images/header-background.jpg");
-    background-size: cover;
-    background-position: center;
-    padding: 50px 0 56px;
+    padding: 50px 0 50px;
     text-align: center;
     color: #fff;
 }
 
-.hero h1 {
-    font-size: 4.5rem;
-    font-weight: 300;
+#hero h1 {
+    max-width: 900px;
+    margin: 0 auto;
+    font-size: 4rem;
 }
 
-.hero-texto {
-    font-size: 1.25rem;
+#hero p {
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: 16px;
     color: #ddd;
 }
 
-.hero-botones {
-    margin: 1.5rem 0 2rem;
+#hero_botones {
+    margin: 22px 0 44px;
 }
 
-.boton {
+#btn_register,
+#btn_discover,
+#btn_invitacion {
     display: inline-block;
     padding: 12px 32px;
     border-radius: 50px;
-    font-size: 0.9rem;
-    text-transform: uppercase;
+    font-size: 16px;
     text-decoration: none;
 }
 
-.boton-relleno {
+#btn_register,
+#btn_invitacion {
     background-color: #f8b547;
     border: 1px solid #f8b547;
     color: #000;
 }
 
-.boton-borde {
-    background-color: transparent;
+#btn_discover {
     border: 1px solid #fff;
     color: #fff;
+    margin-left: 6px;
 }
 
-.hero-imagen {
+#hero img {
     width: 100%;
-    height: auto;
+    max-width: 760px;
     border-radius: 20px;
 }
 
-/* ---------- BANDA DE REGISTRO ---------- */
-.banda-registro {
+/* Registro */
+#registro {
     background-color: #f8b547;
-    padding: 100px 0;
+    padding: 90px 0;
 }
 
-/* Cuadradito negro de los puntos de la lista */
-.vineta {
-    display: inline-block;
-    width: 14px;
-    height: 14px;
-    margin-right: 6px;
-    border-radius: 3px;
-    background-color: #212529;
-}
-
-/* ---------- FORMULARIO ---------- */
-.formulario {
-    margin-top: 2rem;
-}
-
-.formulario-campo {
+#nombre,
+#email,
+#telefono {
     display: block;
     width: 100%;
-    height: 52px;
-    margin-bottom: 24px;
+    height: 50px;
+    margin-bottom: 22px;
     padding: 0 16px;
     border: none;
     background-color: #fbf9f5;
-    font-size: 1.2rem;
 }
 
-.formulario-terminos {
-    margin-bottom: 20px;
-}
-
-.formulario-boton {
+#formulario button {
     width: 100%;
-    height: 50px;
+    height: 48px;
     border: 1px solid #212529;
     border-radius: 50px;
-    background-color: transparent;
+    background: transparent;
     color: #212529;
 }
 
-
-/* ---------- BLOQUES FOTO + TEXTO ---------- */
-.foto-texto {
-    padding: 100px 0;
+/* Foto y texto */
+#discover,
+#seminarios {
+    padding: 90px 0;
 }
 
-.foto-texto-imagen {
-    display: block;
+#discover .row,
+#seminarios .row {
+    align-items: center;
+}
+
+#discover img,
+#seminarios img {
     width: 100%;
-    height: auto;
-    margin-bottom: 1.5rem;
-    border-radius: 36px;
+    border-radius: 32px;
 }
 
-/* ---------- VENTAJAS ---------- */
-.ventajas {
+/* Ventajas */
+#ventajas {
     padding: 20px 0 40px;
 }
 
-.ventaja {
+#ventajas h2 {
+    max-width: 720px;
+    margin: 0 auto 32px;
+    text-align: center;
+}
+
+#ventajas article {
     display: flex;
     align-items: flex-start;
     gap: 16px;
-    margin-bottom: 40px;
+    margin-bottom: 36px;
 }
 
-.ventaja h3 {
-    font-size: 1.5rem;
-}
-
-.ventaja-numero {
-    flex: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 60px;
-    height: 50px;
+#ventajas article span {
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
     background-color: #f8b547;
-    font-size: 1.75rem;
-    font-weight: 300;
+    text-align: center;
+    line-height: 52px;
 }
 
-/* ---------- COURSE SUMMARY ---------- */
-.resumen {
+#ventajas h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+}
+
+/* Course summary */
+#summary {
     padding-top: 40px;
 }
 
-.resumen-caja {
-    background-color: #fff;
-    padding: 0 48px 64px;
+#summary h2 {
+    text-align: center;
 }
 
-.resumen-item {
-    padding: 48px 0 16px;
+#resumen_caja {
+    background-color: #fff;
+    padding: 0 48px 48px;
+}
+
+#resumen_caja article {
+    padding: 40px 0 16px;
     border-bottom: 1px solid #dee2e6;
 }
 
-.resumen-item:last-child {
-    border-bottom: none;
-}
-
-.resumen-item h3 {
-    font-size: 1.25rem;
-}
-
-/* ---------- BOTÓN GRANDE (variante de .boton) ---------- */
-.boton-grande {
-    padding: 10px 32px;
-    font-size: 1.25rem;
-    text-transform: none;
-}
-
-/* ---------- INVITACIÓN ---------- */
-.invitacion-caja {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-        url("../images/invitation-background.jpg");
+/* Invitacion */
+#invitacion_caja {
+    background-image: url("../images/invitation-background.jpg");
     background-size: cover;
     background-position: center;
-    border-radius: 36px;
-    padding: 116px 24px 96px;
+    border-radius: 32px;
+    padding: 100px 24px 88px;
     text-align: center;
     color: #fff;
 }
 
-.invitacion-caja h2 {
-    font-size: 3rem;
-    margin-bottom: 1rem;
+#invitacion_caja h2 {
+    font-size: 40px;
 }
 
-.invitacion-texto {
-    max-width: 970px;
-    margin: 0 auto 1rem;
+#invitacion_caja p {
+    max-width: 900px;
+    margin: 0 auto 20px;
 }
 
-/* ---------- KEY TAKEAWAYS ---------- */
-.takeaways {
-    padding-top: 48px;
+#btn_invitacion {
+    padding: 10px 32px;
 }
 
-.takeaways-cabecera {
+/* Takeaways */
+#takeaways {
+    padding-top: 56px;
+}
+
+#takeaways h2 {
     text-align: center;
-    margin-bottom: 4rem;
 }
 
-.takeaways-cabecera h2 {
-    margin-bottom: 1rem;
-}
-
-.takeaways-cabecera p {
-    margin-bottom: 0;
-    font-size: 1.25rem;
+#takeaways_sub {
+    text-align: center;
     font-weight: 300;
 }
 
-.tarjeta {
+#takeaways .row {
     margin-bottom: 24px;
-    padding: 56px 32px 32px;
+}
+
+#takeaways article {
+    padding: 48px 28px 32px;
     background-color: #fff;
     text-align: center;
 }
 
-.tarjeta-icono {
+#takeaways article div {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 80px;
-    height: 80px;
-    margin: 0 auto 24px;
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 22px;
     border-radius: 50%;
     background-color: #fbf9f5;
 }
 
-.tarjeta-icono img {
-    width: 44px;
-    height: 44px;
+#takeaways article img {
+    width: 42px;
+    height: 42px;
 }
 
-.tarjeta h3 {
-    font-size: 1.25rem;
-    margin-bottom: 0.5rem;
-}
-
-.tarjeta p {
-    margin-bottom: 0;
-}
-
-/* ---------- SUSCRIPCIÓN ---------- */
-.suscripcion {
-    padding: 48px 0;
+/* Suscripcion */
+#subscribe {
+    padding: 48px 0 56px;
     text-align: center;
 }
 
-.suscripcion h2 {
-    margin-bottom: 1.5rem;
+#subscribe_caja {
+    max-width: 580px;
+    margin: 0 auto;
 }
 
-.suscripcion-campo {
+#subscribe input {
     display: block;
     width: 100%;
-    height: 52px;
+    height: 50px;
     padding: 0 16px;
     border: 1px solid #ced4da;
     border-radius: 6px;
     background-color: #fbf9f5;
-    font-size: 1.2rem;
-    text-align: left;
+    font-size: 1.1rem;
 }
 
-.suscripcion-aviso {
-    display: block;
-    margin: 4px 0 24px;
-    font-size: 0.875rem;
-    color: #6c757d;
-}
-
-.suscripcion-boton {
+#subscribe button {
     width: 100%;
-    height: 50px;
+    height: 48px;
     border: none;
     border-radius: 50px;
     background-color: #f8b547;
     color: #212529;
 }
 
-
-/* ---------- FOOTER ---------- */
-.pie {
-    padding: 48px 0 64px;
+/* Footer */
+#pie {
+    padding: 48px 0 60px;
     background-color: #212529;
     color: #fff;
 }
 
-.pie-titulo {
-    font-size: 1.25rem;
-}
-
-.pie-titulo-grande {
-    font-size: 1.5rem;
-}
-
-.pie-enlaces {
+#pie_enlaces {
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.pie-enlaces a {
+#pie_enlaces a {
     color: #f8b547;
 }
 
-.pie-redes {
+#pie_redes {
     display: flex;
     gap: 16px;
 }
 
-.pie-redes img {
-    width: 48px;
-    height: 48px;
-}
-
-/* En escritorio el formulario baja un poco, como en el diseño */
-@media (max-width: 992px) {
-    .hero h1 {
-        font-size: 3.5rem;
-    }
-}
-
-@media (max-width: 576px) {
-    .hero {
-        padding-top: 32px;
-    }
-
-    .hero h1 {
-        font-size: 2.25rem;
-    }
-}
-
-@media (min-width: 768px) {
-    .foto-texto-imagen {
-        margin-bottom: 0;
-    }
-}
-
-@media (max-width: 576px) {
-    .invitacion-caja {
-        padding: 64px 16px;
-    }
-
-    .invitacion-caja h2 {
-        font-size: 2rem;
-    }
-}
-
-@media (max-width: 767px) {
-    .navegacion-barra {
-        flex-direction: column;
-        gap: 8px;
-        padding: 12px 0;
-    }
-
-    .navegacion-derecha {
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .navegacion-menu {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px 16px;
-        margin-right: 0;
-    }
+#pie_redes img {
+    width: 44px;
+    height: 44px;
 }
