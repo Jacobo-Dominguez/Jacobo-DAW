@@ -1,0 +1,22 @@
+body {
+    background-color: white;
+}
+
+/* HEADER */
+
+.header-contenido-superior {
+    align-items: center;
+}
+
+.logo {}
+
+.navbar-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.enlace-header {
+    text-decoration: none;
+}
