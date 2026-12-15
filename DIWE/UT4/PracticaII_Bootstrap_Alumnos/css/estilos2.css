@@ -1,0 +1,52 @@
+/* COLORES */
+:root {
+    --color-azul: #4353d6;
+    --color-azul-oscuro: #3544b8;
+    --color-rosa: #c9246d;
+    --color-texto: #1b1b4b;
+    --color-fondo-claro: #f8f9fe;
+}
+
+/* GENERAL */
+body {
+    color: var(--color-texto);
+}
+
+/* COLORES DE TEXTO */
+.text-azul {
+    color: var(--color-azul);
+}
+
+.text-rosa {
+    color: var(--color-rosa);
+}
+
+/* BOTÓN AZUL */
+.btn-azul {
+    --bs-btn-color: #fff; /* Color del texto del boton*/
+    --bs-btn-bg: var(--color-azul); /* Color del fondo del boton */
+    --bs-btn-border-color: var(--color-azul); /* Color del borde del boton */
+
+    --bs-btn-hover-color: #fff; /* Color del texto del boton al pasar el raton*/
+    --bs-btn-hover-bg: var(--color-azul-oscuro); /* Color del fondo del boton al pasar el raton */
+    --bs-btn-hover-border-color: var(--color-azul-oscuro); /* Color del borde del boton al pasar el raton */
+}
+
+/* BOTÓN ROSA */
+.btn-outline-rosa {
+    --bs-btn-color: var(--color-rosa); /* Color del texto del boton*/
+    --bs-btn-border-color: var(--color-rosa); /* Color del borde del boton */  
+
+    --bs-btn-hover-color: #fff; /* Color del texto del boton al pasar el raton*/
+    --bs-btn-hover-bg: var(--color-rosa); /* Color del fondo del boton al pasar el raton */
+    --bs-btn-hover-border-color: var(--color-rosa); /* Color del borde del boton al pasar el raton */
+}
+
+
+/* SECCIONES CON FONDO CLARO */
+.seccion-clara {
+    background-color: var(--color-fondo-claro);
+}
+
+
+
