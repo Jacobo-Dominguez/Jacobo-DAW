@@ -8,7 +8,18 @@
 }
 
 /* GENERAL */
+/* COLORES */
+:root {
+    --color-azul: #4353d6;
+    --color-azul-oscuro: #3544b8;
+    --color-rosa: #c9246d;
+    --color-texto: #1b1b4b;
+    --color-fondo-claro: #f8f9fe;
+}
+
+/* GENERAL */
 body {
+    color: var(--color-texto);
     color: var(--color-texto);
 }
 

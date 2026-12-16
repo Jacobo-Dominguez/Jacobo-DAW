@@ -16,4 +16,15 @@
 
     console.log(sessionStorage.getItem("color"));
     console.log(sessionStorage.getItem("tamaño"));
+
+    let miArray = new Array();
+    miArray[0] = "nombre1";
+    miArray[1] = "nombre2";
+    miArray[2] = "nombre3";
+
+    localStorage.setItem("nombres", JSON.stringify(miArray));
+    let datosRecuperados = JSON.parse(localStorage.getItem("nombres"));
+    console.log(datosRecuperados[0]);
+
+
 }
