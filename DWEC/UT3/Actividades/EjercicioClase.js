@@ -14,72 +14,62 @@
     NOTA2: luego, eliminar la cookie mediante un botón en el DOM y recargar la página para probar.
     */
 
-    const COOKIE_NAME = "nombreUsuario";
-    
-    function setCookie(nombreCookie, valorCookie, diasExpiracion) {
-        const fechaActual = new Date();
-        fechaActual.setTime(fechaActual.getTime() + (diasExpiracion * 24 * 60 * 60 * 1000));
-        const expires = "expires=" + fechaActual.toUTCString();
-        document.cookie = `${nombreCookie}=${encodeURIComponent(valorCookie)};${expires};path=/`;
+    async function getCookie(nombre) {
+        return await cookieStore.get(nombre);
     }
 
-    function getCookie(cname) {
-        const name = cname + "=";
-        const ca = document.cookie.split(";");
-        for (let i = 0; i < ca.length; i++) {
-            const c = ca[i].trimStart();
-            if (c.indexOf(name) === 0) {
-                return decodeURIComponent(c.substring(name.length));
-            }
-        }
-        return "";
+    async function setCookie(nombre, valor) {
+        let miCookie = {
+            name: nombre,
+            value: valor,
+            expires: Date.now() + 86400000, // expira en 1 día
+            path: "/"
+        };
+        await cookieStore.set(miCookie);
     }
 
-    function deleteCookie(cname) {
-        document.cookie = `${cname}=; expires=Thu, 01 Jan 1970 00:00:01 GMT; path=/`;
+    async function deleteCookie(nombre) {
+        await cookieStore.delete(nombre);
     }
 
-    function crearBotonEliminar(contenedor, mensaje) {
-        const btnEliminar = document.createElement("button");
-        btnEliminar.type = "button";
+    function crearBotonEliminar(miParrafo) {
+        let btnEliminar = document.createElement("button");
         btnEliminar.textContent = "Eliminar cookie";
-        btnEliminar.addEventListener("click", () => {
-            deleteCookie(COOKIE_NAME);
-            mensaje.textContent = "Cookie eliminada. Recarga la página para probar.";
+        document.body.appendChild(btnEliminar);
+
+        btnEliminar.addEventListener("click", async () => {
+            await deleteCookie("nombreUsuario");
+            miParrafo.textContent = "Cookie eliminada. Recarga la página para probar.";
             btnEliminar.remove();
         });
-        contenedor.appendChild(btnEliminar);
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-        const contenedor = document.createElement("main");
-        const titulo = document.createElement("h1");
-        titulo.textContent = "Control de usuario con Cookies";
+    window.addEventListener("DOMContentLoaded", async () => {
+        let miParrafo = document.createElement("p");
+        document.body.appendChild(miParrafo);
 
-        const mensaje = document.createElement("p");
-        contenedor.append(titulo, mensaje);
-        document.body.appendChild(contenedor);
+        let cookieUsuario = await getCookie("nombreUsuario");
+        console.log(cookieUsuario);
 
-        const nombreUsuario = getCookie(COOKIE_NAME);
+        if (!cookieUsuario) {
+            miParrafo.textContent = "No estás identificado.";
 
-        if (!nombreUsuario) {
-            mensaje.textContent = "No estás identificado.";
-            const entrada = prompt("No estás identificado. Introduce tu nombre de usuario:");
+            setTimeout(async () => {
+                let nombre = prompt("No estás identificado. Introduce tu nombre de usuario:");
 
-            if (entrada === null) {
-                mensaje.textContent = "No estás identificado. Has pulsado cancelar.";
-            } else if (entrada.trim() === "") {
-                mensaje.textContent = "No estás identificado. No puedes dejar el nombre en blanco.";
-            } else {
-                const nombreLimpio = entrada.trim();
-                setCookie(COOKIE_NAME, nombreLimpio, 7);
-                mensaje.textContent = `Usuario "${nombreLimpio}" guardado en la cookie.`;
-                crearBotonEliminar(contenedor, mensaje);
-            }
+                if (nombre === null) {
+                    miParrafo.textContent = "No estás identificado. Has hecho click en cancelar.";
+                } else if (nombre.trim() === "") {
+                    miParrafo.textContent = "No estás identificado. No puedes dejar el nombre en blanco.";
+                } else {
+                    await setCookie("nombreUsuario", nombre.trim());
+                    miParrafo.textContent = `Usuario ${nombre.trim()} guardado en la cookie. Recarga la página para probar.`;
+                    crearBotonEliminar(miParrafo);
+                }
+            }, 50);
         } else {
-            mensaje.textContent = `¡Bienvenido de nuevo, ${nombreUsuario}!`;
-            crearBotonEliminar(contenedor, mensaje);
+            miParrafo.textContent = `¡Bienvenido de nuevo, ${cookieUsuario.value}!`;
+            crearBotonEliminar(miParrafo);
         }
     });
 }
-
