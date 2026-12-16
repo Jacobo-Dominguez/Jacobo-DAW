@@ -1,22 +1,63 @@
+/* COLORES */
+:root {
+    --color-azul: #4353d6;
+    --color-azul-oscuro: #3544b8;
+    --color-rosa: #c9246d;
+    --color-texto: #1b1b4b;
+    --color-fondo-claro: #f8f9fe;
+}
+
+/* GENERAL */
 body {
-    background-color: white;
+    color: var(--color-texto);
 }
 
-/* HEADER */
-
-.header-contenido-superior {
-    align-items: center;
+/* COLORES DE TEXTO */
+.text-azul {
+    color: var(--color-azul);
 }
 
-.logo {}
-
-.navbar-header {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+.text-rosa {
+    color: var(--color-rosa);
 }
 
-.enlace-header {
-    text-decoration: none;
+/* BOTÓN AZUL */
+.btn-azul {
+    --bs-btn-color: #fff; /* Color del texto del boton*/
+    --bs-btn-bg: var(--color-azul); /* Color del fondo del boton */
+    --bs-btn-border-color: var(--color-azul); /* Color del borde del boton */
+
+    --bs-btn-hover-color: #fff; /* Color del texto del boton al pasar el raton*/
+    --bs-btn-hover-bg: var(--color-azul-oscuro); /* Color del fondo del boton al pasar el raton */
+    --bs-btn-hover-border-color: var(--color-azul-oscuro); /* Color del borde del boton al pasar el raton */
 }
+
+/* BOTÓN ROSA */
+.btn-outline-rosa {
+    --bs-btn-color: var(--color-rosa); /* Color del texto del boton*/
+    --bs-btn-border-color: var(--color-rosa); /* Color del borde del boton */  
+
+    --bs-btn-hover-color: #fff; /* Color del texto del boton al pasar el raton*/
+    --bs-btn-hover-bg: var(--color-rosa); /* Color del fondo del boton al pasar el raton */
+    --bs-btn-hover-border-color: var(--color-rosa); /* Color del borde del boton al pasar el raton */
+}
+
+
+/* SECCIONES CON FONDO CLARO */
+.seccion-clara {
+    background-color: var(--color-fondo-claro);
+}
+
+
+/* BOTÓN ROSA */
+.btn-rosa {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--color-rosa);
+    --bs-btn-border-color: var(--color-rosa);
+
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #a91e5c;
+    --bs-btn-hover-border-color: #a91e5c;
+}
+
+
