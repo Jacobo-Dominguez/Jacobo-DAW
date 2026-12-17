@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar py-3">
+            <div class="container">
+                <div id="menu-principal ">
+                    <ul class="navbar-nav ms-auto d-flex">
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold small nav-azul text-blanco" href="#home">Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold small nav-azul-oscuro text-blanco" href="#home">
+                                <i class="bi bi-house-door-fill"></i> Inicio</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold small nav-azul-oscuro text-blanco" href="#details">
+                                <i class="bi bi-file-earmark-fill"></i> Entradas</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold small nav-azul-oscuro text-blanco" href="#services">
+                                <i class="bi bi-people-fill"></i> Usuarios</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold small nav-azul-oscuro text-blanco" href="#projects">
+                                <i class="bi bi-gear-fill"></i> Configuracion</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold small nav-azul-oscuro text-blanco" href="#projects">
+                                <i class="bi bi-box-arrow-right"></i> Salir</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Entrada -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <!-- FORMULARIO -->
+            <div>
+                <h2 class="h4 fw-bold mb-3">
+                    Nueva Entrada
+                </h2>
+                <form>
+                    <input type="text" class="form-control mb-4" placeholder="Titulo de la entrada" aria-label="Titulo">
+                    <textarea class="form-control mb-4" rows="10"
+                        placeholder="Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatibus, repellat in aperiam"
+                        aria-label="Message"></textarea>
+                    <button type="submit" class="btn btn-azul btn-sm w-40 mt-4 m-40">
+                        <i class="bi bi-pencil-fill fg-white"></i>
+                        Enviar
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estadisticas -->
+    <section>
+        <div class="container">
+            <h2 class="h4 fw-bold">
+                Estadisticas
+            </h2>
+            <div class="card card-body text-center">
+                <span class="text-verde mb-2">15,236</span>
+                Visitas
+            </div>
+            <div class="card card-body text-center">
+                <span class="text-verde mb-2">1,831</span>
+                Registros
+            </div>
+            <div class="card card-body text-center">
+                <span class="text-verde mb-2">$160,545</span>
+                Ingresos
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Comentarios -->
+    <section>
+        <div class="container">
+            <h2 class="h4 fw-bold">
+                Comentarios
+            </h2>
+            <div class="card card-body">
+                <img src="img/persona1.jpg" alt="Fotografía del cliente" width="70" height="70"
+                    class="rounded-circle object-fit-cover mb-4">
+
+                <span class="text-azul mb-2">Hond Doe</span>
+                en <span class="text-azul">Mi primera entrada</span>
+                Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+                Quisquam quis numquam a ut molestiae maxime distinctio, natus maiores magnam illum.
+                Atque nemo nam reprehenderit natus molestiae ipsa nulla eveniet eaque?
+
+                <div class="d-flex">
+                    <button type="submit" class="btn btn-verde btn-sm mt-4 m-40">
+                        <i class="bi bi-check"></i>
+                        Aprobar
+                    </button>
+                    <button type="submit" class="btn btn-rojo btn-sm mt-4 m-40">
+                        <i class="bi bi-trash3-fill"></i>
+                        Eliminar
+                    </button>
+                    <button type="submit" class="btn btn-gris btn-sm mt-4 m-40">
+                        <i class="bi bi-x-lg"></i>
+                        Bloquear
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="card card-body">
+                <img src="img/persona2.jpg" alt="Fotografía del cliente" width="70" height="70"
+                    class="rounded-circle object-fit-cover mb-4">
+
+                <span class="text-azul mb-2">Federico Palomino</span>
+                en <span class="text-azul">Mi primera entrada</span>
+                Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+                Quisquam quis numquam a ut molestiae maxime distinctio, natus maiores magnam illum.
+                Atque nemo nam reprehenderit natus molestiae ipsa nulla eveniet eaque?
+
+                <div class="d-flex">
+                    <button type="submit" class="btn btn-verde btn-sm mt-4 m-40">
+                        <i class="bi bi-check"></i>
+                        Aprobar
+                    </button>
+                    <button type="submit" class="btn btn-rojo btn-sm mt-4 m-40">
+                        <i class="bi bi-trash3-fill"></i>
+                        Eliminar
+                    </button>
+                    <button type="submit" class="btn btn-gris btn-sm mt-4 m-40">
+                        <i class="bi bi-x-lg"></i>
+                        Bloquear
+                    </button>
+                </div>
+
+
+            </div>
+
+            <div class="card card-body">
+                <img src="img/persona3.jpg" alt="Fotografía del cliente" width="70" height="70"
+                    class="rounded-circle object-fit-cover mb-4">
+                <span class="text-azul mb-2">Rosalinda Esmeraldita</span>
+                en <span class="text-azul">Mi primera entrada</span>
+                Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+                Quisquam quis numquam a ut molestiae maxime distinctio, natus maiores magnam illum.
+                Atque nemo nam reprehenderit natus molestiae ipsa nulla eveniet eaque?
+
+                <div class="d-flex">
+                    <button type="submit" class="btn btn-verde btn-sm mt-4 m-40">
+                        <i class="bi bi-check"></i>
+                        Aprobar
+                    </button>
+                    <button type="submit" class="btn btn-rojo btn-sm mt-4 m-40">
+                        <i class="bi bi-trash3-fill"></i>
+                        Eliminar
+                    </button>
+                    <button type="submit" class="btn btn-gris btn-sm mt-4 m-40">
+                        <i class="bi bi-x-lg"></i>
+                        Bloquear
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

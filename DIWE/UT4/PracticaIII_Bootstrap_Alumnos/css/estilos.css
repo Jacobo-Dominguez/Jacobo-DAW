@@ -1,0 +1,74 @@
+/* COLORES */
+:root {
+    --color-azul: #4353d6;
+    --color-azul-oscuro: #16175f;
+    --color-blanco: #fff;
+    --color-verde: #20b80c;
+    --color-rojo: red;
+    --color-gris: grey;
+}
+
+/* BOTÓN AZUL */
+.btn-azul {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--color-azul); 
+    --bs-btn-border-color: var(--color-azul); 
+
+    --bs-btn-hover-color: #fff; 
+    --bs-btn-hover-bg: var(--color-azul); 
+    --bs-btn-hover-border-color: var(--color-azul); 
+}
+
+.btn-verde {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--color-verde); 
+    --bs-btn-border-color: var(--color-verde); 
+
+    --bs-btn-hover-color: #fff; 
+    --bs-btn-hover-bg: var(--color-verde); 
+    --bs-btn-hover-border-color: var(--color-verde); 
+}
+
+.btn-rojo {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--color-rojo); 
+    --bs-btn-border-color: var(--color-rojo); 
+
+    --bs-btn-hover-color: #fff; 
+    --bs-btn-hover-bg: var(--color-rojo); 
+    --bs-btn-hover-border-color: var(--color-rojo); 
+}
+
+.btn-gris {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--color-gris); 
+    --bs-btn-border-color: var(--color-gris); 
+
+    --bs-btn-hover-color: #fff; 
+    --bs-btn-hover-bg: var(--color-gris); 
+    --bs-btn-hover-border-color: var(--color-gris); 
+}
+
+.text-blanco {
+    color: var(--color-blanco);
+}
+
+.nav-azul{
+    background-color: var(--color-azul);
+}
+
+.nav-azul-oscuro{
+    background-color: var(--color-azul-oscuro);
+}
+
+.text-verde{
+    color: var(--color-verde);
+}
+
+.text-azul{
+    color: var(--color-azul);
+}
+
+.text-gris{
+    color: var(--color-gris)
+}
