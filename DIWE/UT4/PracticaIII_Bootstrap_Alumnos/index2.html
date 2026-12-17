@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos2.css">
+</head>
+
+<body>
+    <!-- Contenedor a ancho completo; la fila ocupa como mínimo toda la altura de la pantalla -->
+    <div class="container-fluid">
+        <div class="row g-0 min-vh-100">
+
+            <!-- SIDEBAR: ancho completo en móvil, 2 de 12 desde lg -->
+            <aside class="col-lg-2 sidebar">
+                <div class="bg-primary text-white text-center fs-3 fw-light py-4">
+                    Dashboard
+                </div>
+
+                <!-- nav flex-column: enlaces uno debajo de otro -->
+                <nav class="nav flex-column" aria-label="Menú principal">
+                    <a class="nav-link text-white fw-semibold py-3 px-4 border-bottom border-light border-opacity-10"
+                        href="#">
+                        <i class="bi bi-house-door-fill me-2"></i>Inicio
+                    </a>
+                    <a class="nav-link text-white fw-semibold py-3 px-4 border-bottom border-light border-opacity-10"
+                        href="#">
+                        <i class="bi bi-file-earmark-fill me-2"></i>Entradas
+                    </a>
+                    <a class="nav-link text-white fw-semibold py-3 px-4 border-bottom border-light border-opacity-10"
+                        href="#">
+                        <i class="bi bi-people-fill me-2"></i>Usuarios
+                    </a>
+                    <a class="nav-link text-white fw-semibold py-3 px-4 border-bottom border-light border-opacity-10"
+                        href="#">
+                        <i class="bi bi-gear-fill me-2"></i>Configuración
+                    </a>
+                    <a class="nav-link text-white fw-semibold py-3 px-4 border-bottom border-light border-opacity-10"
+                        href="#">
+                        <i class="bi bi-box-arrow-right me-2"></i>Salir
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- CONTENIDO: ancho completo en móvil, 10 de 12 desde lg -->
+            <main class="col-lg-10 p-4 p-lg-5">
+
+                <!-- Dentro del main, otra fila: 2 columnas desde xl, apiladas por debajo -->
+                <div class="row g-5">
+
+                    <!-- NUEVA ENTRADA -->
+                    <section class="col-xl-7">
+                        <h2 class="h4 fw-bold mb-3">Nueva Entrada</h2>
+                        <form>
+                            <input type="text" class="form-control border-0 shadow-sm mb-3"
+                                placeholder="Titulo de la entrada" aria-label="Título de la entrada">
+                            <textarea class="form-control border-0 shadow-sm mb-3" rows="12"
+                                placeholder="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Blanditiis, dolores?"
+                                aria-label="Contenido de la entrada"></textarea>
+                            <!-- text-end alinea a la derecha el botón (es un elemento en línea) -->
+                            <div class="text-end">
+                                <button type="submit" class="btn btn-primary px-5 py-2">
+                                    <i class="bi bi-pencil-fill me-2"></i>Enviar
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- ESTADÍSTICAS Y COMENTARIOS -->
+                    <div class="col-xl-5">
+
+                        <!-- ESTADÍSTICAS: una card con 3 columnas -->
+                        <section class="mb-5">
+                            <h2 class="h4 fw-bold mb-3">Estadísticas</h2>
+                            <div class="card border-0 shadow-sm">
+                                <!-- g-0 quita la separación entre columnas; col-4 = 3 por fila siempre -->
+                                <div class="row g-0 text-center">
+                                    <div class="col-4 border-end py-4">
+                                        <p class="fs-3 text-success mb-1">15,236</p>
+                                        <p class="text-secondary mb-0">Visitas</p>
+                                    </div>
+                                    <div class="col-4 border-end py-4">
+                                        <p class="fs-3 text-success mb-1">1,831</p>
+                                        <p class="text-secondary mb-0">Registros</p>
+                                    </div>
+                                    <div class="col-4 py-4">
+                                        <p class="fs-3 text-success mb-1">$160,545</p>
+                                        <p class="text-secondary mb-0">Ingresos</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- COMENTARIOS: una card con una lista de 3 comentarios -->
+                        <section>
+                            <h2 class="h4 fw-bold mb-3">Comentarios</h2>
+                            <div class="card border-0 shadow-sm">
+                                <!-- list-group-flush: líneas separadoras entre elementos, sin bordes laterales -->
+                                <ul class="list-group list-group-flush">
+
+                                    <!-- d-flex: imagen a la izquierda y texto a la derecha -->
+                                    <li class="list-group-item d-flex gap-3 p-3">
+                                        <img src="img/persona1.jpg" alt="Foto de Hond Doe" width="64" height="64"
+                                            class="rounded-circle object-fit-cover flex-shrink-0">
+                                        <div>
+                                            <a href="#" class="text-decoration-none">Hond Doe</a><br>
+                                            en <a href="#" class="text-decoration-none">Mi primera entrada</a>
+                                            <p class="small mt-3 mb-3">
+                                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio,
+                                                ratione quas veritatis amet laboriosam magni dicta accusantium!
+                                                Suscipit, veritatis architecto.
+                                            </p>
+                                            <div class="d-flex flex-wrap gap-2">
+                                                <button type="button" class="btn btn-success btn-sm">
+                                                    <i class="bi bi-check-lg"></i> Aprobar
+                                                </button>
+                                                <button type="button" class="btn btn-danger btn-sm">
+                                                    <i class="bi bi-trash3-fill"></i> Eliminar
+                                                </button>
+                                                <button type="button"
+                                                    class="btn btn-link btn-sm text-secondary text-decoration-none">
+                                                    <i class="bi bi-x-lg"></i> Bloquear
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </li>
+
+                                    <li class="list-group-item d-flex gap-3 p-3">
+                                        <img src="img/persona2.jpg" alt="Foto de Federico Palomino" width="64"
+                                            height="64" class="rounded-circle object-fit-cover flex-shrink-0">
+                                        <div>
+                                            <a href="#" class="text-decoration-none">Federico Palomino</a><br>
+                                            en <a href="#" class="text-decoration-none">Mi primera entrada</a>
+                                            <p class="small mt-3 mb-3">
+                                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio,
+                                                ratione quas veritatis amet laboriosam magni dicta accusantium!
+                                                Suscipit, veritatis architecto.
+                                            </p>
+                                            <div class="d-flex flex-wrap gap-2">
+                                                <button type="button" class="btn btn-success btn-sm">
+                                                    <i class="bi bi-check-lg"></i> Aprobar
+                                                </button>
+                                                <button type="button" class="btn btn-danger btn-sm">
+                                                    <i class="bi bi-trash3-fill"></i> Eliminar
+                                                </button>
+                                                <button type="button"
+                                                    class="btn btn-link btn-sm text-secondary text-decoration-none">
+                                                    <i class="bi bi-x-lg"></i> Bloquear
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </li>
+
+                                    <li class="list-group-item d-flex gap-3 p-3">
+                                        <img src="img/persona3.jpg" alt="Foto de Rosalinda Esmeraldita" width="64"
+                                            height="64" class="rounded-circle object-fit-cover flex-shrink-0">
+                                        <div>
+                                            <a href="#" class="text-decoration-none">Rosalinda Esmeraldita</a><br>
+                                            en <a href="#" class="text-decoration-none">Mi primera entrada</a>
+                                            <p class="small mt-3 mb-3">
+                                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio,
+                                                ratione quas veritatis amet laboriosam magni dicta accusantium!
+                                                Suscipit, veritatis architecto.
+                                            </p>
+                                            <div class="d-flex flex-wrap gap-2">
+                                                <button type="button" class="btn btn-success btn-sm">
+                                                    <i class="bi bi-check-lg"></i> Aprobar
+                                                </button>
+                                                <button type="button" class="btn btn-danger btn-sm">
+                                                    <i class="bi bi-trash3-fill"></i> Eliminar
+                                                </button>
+                                                <button type="button"
+                                                    class="btn btn-link btn-sm text-secondary text-decoration-none">
+                                                    <i class="bi bi-x-lg"></i> Bloquear
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </li>
+
+                                </ul>
+                            </div>
+                        </section>
+
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

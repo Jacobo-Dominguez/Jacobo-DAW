@@ -1,0 +1,9 @@
+/* Fondo gris claro de toda la página */
+body {
+    background-color: #f2f2f2;
+}
+
+/* Fondo azul oscuro del sidebar */
+.sidebar {
+    background-color: #252b3a;
+}
