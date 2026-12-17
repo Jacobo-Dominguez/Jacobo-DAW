@@ -40,13 +40,13 @@
 }
 
 .btn-gris {
-    --bs-btn-color: #fff;
-    --bs-btn-bg: var(--color-gris); 
-    --bs-btn-border-color: var(--color-gris); 
+    --bs-btn-color: var(--color-gris);
+    --bs-btn-bg: var(--color-blanco); 
+    --bs-btn-border-color: var(--color-blanco); 
 
-    --bs-btn-hover-color: #fff; 
-    --bs-btn-hover-bg: var(--color-gris); 
-    --bs-btn-hover-border-color: var(--color-gris); 
+    --bs-btn-hover-color: var(--color-gris); 
+    --bs-btn-hover-bg: var(--color-blanco); 
+    --bs-btn-hover-border-color: var(--color-blanco); 
 }
 
 .text-blanco {
